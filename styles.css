@@ -253,6 +253,11 @@ a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8re
 @media (max-width: 40rem), (pointer: coarse) {
   .social a, .top-notes a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .top-notes summary { padding: .9rem 0; }
+  .projects .links { row-gap: 0; }
+  .projects .links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  /* Inline links in running text: a taller hit area that leaves the line spacing alone. */
+  .entry h3 a, .entry p a { padding: .75rem 0; }
+  .also a { padding: .85rem 0; }
 }
 /* High-contrast modes: keep the drawings on their own dark ground, drop the backdrop. */
 @media (forced-colors: active) {
