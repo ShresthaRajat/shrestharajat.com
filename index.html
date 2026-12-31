@@ -42,10 +42,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261231-10">
-  <script src="main.js?v=20261231-10" defer></script>
-  <script src="graph.js?v=20261231-10" defer></script>
-  <script src="compare.js?v=20261231-10" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261231-11">
+  <script src="main.js?v=20261231-11" defer></script>
+  <script src="graph.js?v=20261231-11" defer></script>
+  <script src="compare.js?v=20261231-11" defer></script>
   <noscript><style>body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(assets/contours.svg) center / cover; } #map-frame, .card-map .hint { display: none; }</style></noscript>
 </head>
 <body>
@@ -110,30 +110,7 @@
       <section aria-labelledby="featured-h">
         <h2 id="featured-h" class="rule">Start here</h2>
         <div class="featured">
-          <article class="card card-panel card-map">
-            <div class="figure" id="map-figure">
-              <img class="map-lines" src="assets/map-lines.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
-              <!-- Live map over the drawing, which shows until it loads. It uses cooperative gestures, so it does not trap page scrolling. -->
-              <iframe id="map-frame" src="https://map.shrestharajat.com/?embed=1&amp;view=uk" title="Interactive map of everywhere I have walked, run and ridden" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            </div>
-            <div class="body">
-              <p class="label">map.shrestharajat.com</p>
-              <h3><a class="stretch" href="https://map.shrestharajat.com" rel="noopener">Map</a></h3>
-              <p>Everywhere I've walked, run and ridden, merged into one map.</p>
-              <!-- Shown by main.js, which holds the table of map view names. -->
-              <div class="views" id="map-views" role="group" aria-label="Map view" hidden>
-                <button type="button" data-view="uk" aria-pressed="true">UK</button>
-                <button type="button" data-view="london" aria-pressed="false">London</button>
-                <button type="button" data-view="kathmandu" aria-pressed="false">Kathmandu</button>
-              </div>
-              <p class="hint">
-                <span class="for-mouse">Drag the map to pan; Ctrl/&#8984; + scroll to zoom.</span>
-                <span class="for-touch">Move the map with two fingers; pinch to zoom.</span></p>
-              <p class="go" aria-hidden="true">Open the full map &rarr;</p>
-            </div>
-          </article>
-
-          <article class="card card-panel">
+          <article class="card card-panel card-lead">
             <div class="figure graph" id="graph">
               <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <g class="ln"><path d="M60 140 130 80 205 118 262 52 340 90M130 80 118 30 205 118 190 172 278 150 340 90M262 52 278 150M60 140 190 172M205 118 278 150M118 30 262 52M340 90 372 160 278 150M60 140 34 62 118 30"/></g>
@@ -143,8 +120,8 @@
             </div>
             <div class="body">
               <p class="label">blog.shrestharajat.com</p>
-              <h3><a class="stretch" href="https://blog.shrestharajat.com" rel="noopener">Blog and notes</a></h3>
-              <p>A digital garden of 360+ notes on cloud, security and DevOps, built with Quartz.</p>
+              <h3><a class="stretch" href="https://blog.shrestharajat.com" rel="noopener">Notes</a></h3>
+              <p>360+ working notes on AWS, Azure, Terraform, security and DevOps: everything I&rsquo;ve had to learn to keep things running.</p>
               <p class="hint" id="graph-hint" hidden>Each dot is a note:
                 <span class="for-mouse">click one to read it. Drag to move; pinch or Ctrl/&#8984; + scroll to zoom.</span>
                 <span class="for-touch">tap one to see its title, tap again to open it. Drag sideways to move; pinch to zoom.</span></p>
@@ -184,6 +161,29 @@
               <h3><a class="stretch" href="https://shrestharajat.github.io/nepal-flood-map/" rel="noopener">Nepal flood map</a></h3>
               <p>Before and after satellite imagery and damage data for the August 2026 glacier-collapse flood on the Bhote Koshi and Trishuli rivers. <span class="js-hint">Drag to compare Trisuli Bazar before and after; damage, roads and rivers are drawn on the after side.</span></p>
               <p class="also">Earlier version: <a href="https://shrestharajat.github.io/trisuli-flood-map/" rel="noopener">Trisuli Bazar swipe map</a></p>
+              <p class="go" aria-hidden="true">Open the full map &rarr;</p>
+            </div>
+          </article>
+
+          <article class="card card-panel card-map">
+            <div class="figure" id="map-figure">
+              <img class="map-lines" src="assets/map-lines.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+              <!-- Live map over the drawing, which shows until it loads. It uses cooperative gestures, so it does not trap page scrolling. -->
+              <iframe id="map-frame" src="https://map.shrestharajat.com/?embed=1&amp;view=uk" title="Interactive map of everywhere I have walked, run and ridden" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            </div>
+            <div class="body">
+              <p class="label">map.shrestharajat.com</p>
+              <h3><a class="stretch" href="https://map.shrestharajat.com" rel="noopener">Map</a></h3>
+              <p>Everywhere I've walked, run and ridden, merged into one map.</p>
+              <!-- Shown by main.js, which holds the table of map view names. -->
+              <div class="views" id="map-views" role="group" aria-label="Map view" hidden>
+                <button type="button" data-view="uk" aria-pressed="true">UK</button>
+                <button type="button" data-view="london" aria-pressed="false">London</button>
+                <button type="button" data-view="kathmandu" aria-pressed="false">Kathmandu</button>
+              </div>
+              <p class="hint">
+                <span class="for-mouse">Drag the map to pan; Ctrl/&#8984; + scroll to zoom.</span>
+                <span class="for-touch">Move the map with two fingers; pinch to zoom.</span></p>
               <p class="go" aria-hidden="true">Open the full map &rarr;</p>
             </div>
           </article>

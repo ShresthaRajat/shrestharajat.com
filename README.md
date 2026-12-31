@@ -8,7 +8,7 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 **Milestones:** the list marked MILESTONES in `index.html`, oldest first. Certification entries link to their Credly badge and use its name and issue date.
 
-**After changing CSS, JS or `graph.json`:** bump the `?v=` value in `index.html` and `404.html` so browsers fetch the new files.
+**After changing CSS, JS, `graph.json` or `flood-overlay.json`:** bump the `?v=` value in `index.html` and `404.html` so browsers fetch the new files.
 
 **Refresh the blog graph:** `node scripts/build-graph.mjs` rewrites `assets/graph.json` (titles and links only) and `assets/blog-paths.js` (the old addresses `404.html` forwards to the blog).
 
@@ -16,12 +16,14 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 **Social preview and touch icon:** edit `assets/og/*.html`, then run `scripts/render-images.sh`. `favicon.ico` (16, 32, 48px) is a raster copy of the inline SVG icon in `index.html`; remake it if that changes.
 
+**Featured cards** ("Start here"), in page order: the blog is the wide lead card (`.card-lead`: the note graph beside a large heading), then the flood map and the map side by side; on narrow screens they stack in that order.
+
 **Map card:** the panel is an iframe of `https://map.shrestharajat.com/?embed=1&view=uk` over `assets/map-lines.svg`, and the text below links to the map. The embed uses cooperative gestures (Ctrl/Cmd + scroll to zoom, two fingers to move), so the page still scrolls over it; keep that in the map project. The drawing shows while loading, without JavaScript, and if the map cannot be reached. The UK, London and Kathmandu buttons send `{ type: 'view', to }` to a map that has posted `{ type: 'map-ready', views }`, and otherwise reload the frame with `?view=`; the table of view names is `MAP_VIEWS` in `main.js`.
 
 To try the card against a local copy of the map, open the local preview with `?map=http://localhost:1234` (ignored on the live site).
 
 **Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes (the `-800` files are the same crops scaled down), CC BY-NC 4.0: non-commercial use only; keep the credit. They are a 1:1 cut of the flood map's zoom-17 tiles (world pixel 24713018, 14064516, 1200 x 750).
 
-**Flood overlays:** `node scripts/build-flood-overlay.mjs` (needs GDAL) rewrites `assets/flood-overlay.json`, the damage, road and river paths drawn over the "after" side of the slider, in the images' pixels. It reads the flood map's published HOT/HDX data (OpenStreetMap contributors, ODbL, so the output is ODbL too; keep the credit). After rerunning it, bump the `?v=` on the fetch in `compare.js`, and on the scripts in `index.html`.
+**Flood overlays:** `node scripts/build-flood-overlay.mjs` (needs GDAL) rewrites `assets/flood-overlay.json`, the damage, road and river paths drawn over the "after" side of the slider, in the images' pixels. It reads the flood map's published HOT/HDX data (OpenStreetMap contributors, ODbL, so the output is ODbL too; keep the credit). After rerunning it, bump `?v=` (the data is fetched with the same value as `compare.js`).
 
 **Old blog addresses:** `node scripts/build-redirects.mjs` writes a small redirect page at each address the blog used to have on this domain (notes, folder listings, tags), and lists them in `scripts/redirects-manifest.json`. Rerun it after adding, renaming or removing notes, then commit the result. Don't edit the stubs or add them to `sitemap.xml`. If DNS fails locally, save the blog's `sitemap.xml` and `static/contentIndex.json` and pass them with `--sitemap` and `--content-index`.

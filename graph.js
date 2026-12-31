@@ -1,6 +1,6 @@
 'use strict';
 
-// Note graph for the blog card: a small hand-rolled force layout on a canvas.
+// Note graph for the blog card (the lead one): a small hand-rolled force layout on a canvas.
 // Data comes from scripts/build-graph.mjs. The static SVG stays if anything fails.
 (async () => {
   // Same ?v= as this script's own URL, so the data is refreshed with the code.
@@ -56,6 +56,7 @@
   let width = 0, height = 0, scale = 1, tx = 0, ty = 0;
   let alpha = 1;
   let autoFit = true, visible = false, frame = 0;
+  let aspect = 1.6; // the panel's width over its height, which the layout takes after
   let hover = null, dragged = null;
   let picked = null; // the dot selected by a first tap
   let colours = {};
@@ -84,9 +85,9 @@
       s.vx += dx * f * (1 - share); s.vy += dy * f * (1 - share);
     }
     for (const n of nodes) {
-      // Weaker pull sideways, to fill a wide panel.
-      n.vx -= n.x * 0.02 * alpha;
-      n.vy -= n.y * 0.075 * alpha;
+      // The two pulls differ so that the cloud takes the panel's shape and fills it.
+      n.vx -= n.x * (0.039 / aspect) * alpha;
+      n.vy -= n.y * (0.039 * aspect) * alpha;
       n.vx *= 0.6; n.vy *= 0.6;
       if (n === dragged) { n.vx = n.vy = 0; continue; }
       n.x += n.vx; n.y += n.vy;
@@ -355,6 +356,8 @@
   panel.replaceChildren(canvas, legend, label);
   panel.classList.add('ready');
   readColours();
+  const shape = () => (canvas.clientWidth && canvas.clientHeight ? canvas.clientWidth / canvas.clientHeight : aspect);
+  aspect = shape();
 
   // Start part-settled, or fully settled when motion is unwelcome.
   for (let i = 0; i < (still.matches ? 260 : 60); i++) tick();
@@ -365,6 +368,14 @@
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * ratio;
     canvas.height = height * ratio;
+    // A new shape (a window resize or turned phone) lets the layout settle into it.
+    const next = shape();
+    if (Math.abs(next / aspect - 1) > 0.15) {
+      aspect = next;
+      if (!picked) alpha = Math.max(alpha, 0.4);
+      if (still.matches) while (alpha > 0.015) tick();
+      request();
+    }
     draw();
   }).observe(canvas);
   new IntersectionObserver(([entry]) => {

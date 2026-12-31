@@ -1,5 +1,8 @@
 'use strict';
 
+// Same ?v= as this script's own URL, so the overlay data is refreshed with the code.
+const COMPARE_VERSION = document.currentScript ? new URL(document.currentScript.src).search : '';
+
 // Before/after swipe. --pos is the share of the frame, from the left, showing "before".
 (() => {
   const panel = document.getElementById('compare');
@@ -85,7 +88,7 @@ async function overlays(panel) {
   if (!controls) return;
   let data;
   try {
-    const res = await fetch('assets/flood-overlay.json?v=20261231-10');
+    const res = await fetch('assets/flood-overlay.json' + COMPARE_VERSION);
     if (!res.ok) return;
     data = await res.json();
   } catch {
