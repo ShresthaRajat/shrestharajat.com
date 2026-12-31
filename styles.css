@@ -52,7 +52,7 @@ main:focus { outline: none; }
   padding: clamp(3rem, 9vw, 7rem) 0 3rem;
 }
 .hero .label { color: var(--accent-text); text-transform: uppercase; letter-spacing: .16em; }
-h1 { font-weight: 800; font-size: clamp(3.5rem, 22vw, 12.5rem); line-height: .86; letter-spacing: -.058em; margin: 1.5rem 0 2rem -.04em; }
+h1 { font-weight: 700; font-size: clamp(3.5rem, 22vw, 12.5rem); line-height: .86; letter-spacing: -.058em; margin: 1.5rem 0 2rem -.04em; }
 h1 span { display: block; color: var(--accent); text-shadow: 0 0 1px var(--accent), 0 0 14px rgba(255, 26, 45, .45); }
 .lede { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; margin-bottom: 1rem; }
 .intro { max-width: 36rem; margin-bottom: 1.5rem; font-size: 1.125rem; }
@@ -64,7 +64,7 @@ h1 span { display: block; color: var(--accent); text-shadow: 0 0 1px var(--accen
 .fix dd { font-weight: 500; white-space: nowrap; color: var(--accent-text); font-size: .9rem; }
 
 section { padding: 2rem 0; }
-.rule { display: flex; align-items: center; gap: 1.25rem; font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; margin-bottom: 1.75rem; }
+.rule { display: flex; align-items: center; gap: 1.25rem; font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; margin-bottom: 1.75rem; }
 .rule::before { content: ""; flex: none; width: .75rem; height: .75rem; margin-right: -.5rem; background: var(--accent); }
 .rule::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 
@@ -84,7 +84,7 @@ section { padding: 2rem 0; }
 .card-map .body { align-self: end; padding: 2rem; }
 h3 { font-size: 2rem; font-weight: 700; line-height: 1.05; letter-spacing: -.03em; margin: .5rem 0 .75rem; }
 h3 a { text-decoration: none; }
-.card-map h3 { font-size: clamp(4rem, 9vw, 7.5rem); font-weight: 800; line-height: .95; letter-spacing: -.055em; }
+.card-map h3 { font-size: clamp(4rem, 9vw, 7.5rem); font-weight: 700; line-height: .95; letter-spacing: -.055em; }
 .also { margin-top: .75rem; font-size: .95rem; }
 .also a { position: relative; z-index: 1; }
 .badge { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; background: var(--accent); color: var(--bg); font-weight: 500; text-transform: uppercase; font-size: .7rem; white-space: nowrap; }
