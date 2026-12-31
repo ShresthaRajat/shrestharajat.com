@@ -27,12 +27,13 @@
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', `Graph of ${data.nodes.length} linked notes on the blog. The most connected notes are listed as links below.`);
 
-  // Folders by size; the biggest five get their own colour.
+  // Folders by size; the biggest five get their own tone, the last two hollow.
   const counts = {};
   for (const n of data.nodes) if (n.folder) counts[n.folder] = (counts[n.folder] || 0) + 1;
   const top = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 5);
 
   // g is the colour group; 0 is everything outside the top folders.
+  const HOLLOW = 4; // groups from here are drawn as rings
   const nodes = data.nodes.map((n, i) => ({
     ...n, i, g: top.indexOf(n.folder) + 1, deg: 0, near: new Set(), vx: 0, vy: 0, x: 0, y: 0,
   }));
@@ -96,7 +97,7 @@
     const get = (name) => css.getPropertyValue(name).trim();
     colours = {
       groups: [0, 1, 2, 3, 4, 5].map((i) => get(`--g${i}`)),
-      edge: get('--edge'), accent: get('--accent'), ink: get('--ink'),
+      edge: get('--edge'), accent: get('--accent'), ink: get('--ink'), bg: get('--bg'),
     };
   }
 
@@ -151,10 +152,17 @@
 
     for (const n of nodes) {
       ctx.globalAlpha = !hover || n === hover || hover.near.has(n) ? 1 : 0.25;
-      ctx.fillStyle = n === hover ? colours.ink : colours.groups[n.g];
+      const hollow = n !== hover && n.g >= HOLLOW;
+      ctx.fillStyle = n === hover ? colours.ink : hollow ? colours.bg : colours.groups[n.g];
       ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r * size * (n === hover ? 1.4 : 1), 0, Math.PI * 2);
+      const r = n.r * size * (n === hover ? 1.4 : 1);
+      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fill();
+      if (hollow) {
+        ctx.strokeStyle = colours.groups[n.g];
+        ctx.lineWidth = Math.max(1.4 / scale, r * 0.35);
+        ctx.stroke();
+      }
     }
 
     if (hover) {
@@ -166,6 +174,10 @@
         ctx.moveTo(hover.x, hover.y);
         ctx.lineTo(n.x, n.y);
       }
+      ctx.stroke();
+      ctx.lineWidth = 2 / scale;
+      ctx.beginPath();
+      ctx.arc(hover.x, hover.y, hover.r * size * 1.4 + 2.5 / scale, 0, Math.PI * 2);
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
@@ -190,6 +202,7 @@
   legend.setAttribute('aria-hidden', 'true');
   [...top, 'Other'].forEach((name, i) => {
     const item = document.createElement('li');
+    if (i < top.length && i + 1 >= HOLLOW) item.className = 'hollow';
     item.style.setProperty('--dot', `var(--g${i === top.length ? 0 : i + 1})`);
     item.textContent = name.replace(/-Architecture$/, '').replace(/-/g, ' ');
     legend.append(item);

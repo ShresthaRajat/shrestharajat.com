@@ -51,7 +51,7 @@ function drawMapPlaceholder(figure) {
       y += Math.sin(heading) * 6;
       d += `L${x.toFixed(1)} ${y.toFixed(1)}`;
     }
-    add(d, i % 7 === 3 ? 'track track-main' : 'track');
+    add(d, i % 7 === 3 ? 'track track-main' : i % 11 === 9 ? 'track track-white' : 'track');
   }
   figure.replaceChildren(svg);
 }
@@ -108,23 +108,28 @@ function drawContours() {
     }
   }
 
-  // Lime-to-cyan field, brighter index contours every fifth level, one magenta line.
+  // Deep red field, glowing index contours every fifth level, one dim white line.
   const css = getComputedStyle(document.documentElement);
   const colour = (name) => css.getPropertyValue(name).trim();
-  const blend = ctx.createLinearGradient(0, 0, width, Math.min(height, width * 1.2));
-  blend.addColorStop(0.25, colour('--accent'));
-  blend.addColorStop(0.95, colour('--cyan'));
-  const hot = colour('--hot');
+  const red = colour('--accent'), deep = colour('--contour'), white = colour('--ink');
   ctx.lineCap = 'round';
+  // A faint square grid under the contours.
+  ctx.strokeStyle = white;
+  ctx.globalAlpha = 0.03;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 40.5; x < width; x += 80) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
+  for (let y = 40.5; y < height; y += 80) { ctx.moveTo(0, y); ctx.lineTo(width, y); }
+  ctx.stroke();
   for (let n = 1; n < 20; n++) {
     const level = n / 20;
     const index = n % 5 === 0;
     const marked = n === 12;
-    ctx.strokeStyle = marked ? hot : blend;
-    ctx.globalAlpha = marked ? 0.85 : index ? 0.6 : 0.22;
-    ctx.lineWidth = marked || index ? 1.6 : 1;
-    ctx.shadowColor = marked ? hot : colour('--accent');
-    ctx.shadowBlur = marked ? 12 * scale : index ? 6 * scale : 0;
+    ctx.strokeStyle = marked ? white : index ? red : deep;
+    ctx.globalAlpha = marked ? 0.28 : index ? 0.7 : 1;
+    ctx.lineWidth = index ? 1.3 : 1;
+    ctx.shadowColor = red;
+    ctx.shadowBlur = index ? 5 * scale : 0;
     ctx.beginPath();
     for (let j = 0; j < rows - 1; j++) {
       for (let i = 0; i < cols - 1; i++) {
