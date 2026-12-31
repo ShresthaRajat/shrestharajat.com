@@ -294,10 +294,11 @@ a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8re
 .entry a { color: var(--ink); }
 .timeline li { transition: opacity .4s, translate .4s; }
 .timeline li.waiting { opacity: 0; translate: 0 12px; }
-@media (max-width: 48rem) {
+@media (max-width: 47.99rem) {
   .timeline::before { left: 6px; }
   .timeline li, .timeline li:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 0 2rem; text-align: left; }
   .timeline li + li { margin-top: .6rem; }
+  .entry { display: block; max-width: 36rem; }
   .timeline li::before, .timeline li:nth-child(even)::before { right: auto; left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
