@@ -15,3 +15,5 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 **Map goes live:** set `MAP_LIVE = true` in `main.js` (removes the badge, links and embeds the map).
 
 **Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes (the `-800` files are the same crops scaled down), CC BY-NC 4.0: non-commercial use only; keep the credit.
+
+**Old blog addresses:** `node scripts/build-redirects.mjs` writes a small redirect page at each address the blog used to have on this domain (notes, folder listings, tags), and lists them in `scripts/redirects-manifest.json`. Rerun it after adding, renaming or removing notes, then commit the result. Don't edit the stubs or add them to `sitemap.xml`. If DNS fails locally, save the blog's `sitemap.xml` and `static/contentIndex.json` and pass them with `--sitemap` and `--content-index`.
