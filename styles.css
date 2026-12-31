@@ -78,7 +78,8 @@ section { padding: 2rem 0; }
 .card-map { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 .figure { position: relative; height: 12rem; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }
 .card-map .figure { height: auto; min-height: 21rem; border-bottom: 0; border-right: 1px solid var(--line); }
-.figure svg, .figure iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.figure svg, .figure iframe, .map-lines { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-lines { object-fit: cover; }
 .figure iframe { z-index: 2; }
 .body { padding: 1.25rem 1.5rem 1.5rem; }
 .card-map .body { align-self: end; padding: 2rem; }
@@ -92,10 +93,6 @@ h3 a { text-decoration: none; }
 .ln { fill: none; stroke: var(--edge); stroke-width: 1.2; }
 .dot { fill: var(--ink); }
 .hot { fill: var(--accent); }
-.grid { fill: none; stroke: var(--line); stroke-width: .8; opacity: .7; }
-.track { fill: none; stroke: var(--dim); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
-.track-white { stroke: var(--ink); stroke-width: 1.2; opacity: .75; }
-.track-main { stroke: var(--accent); stroke-width: 2.2; filter: drop-shadow(0 0 3px var(--accent)); }
 
 /* Interactive panels: only the text below them is the card's link. */
 .card-panel .figure { height: auto; aspect-ratio: 16 / 10; }

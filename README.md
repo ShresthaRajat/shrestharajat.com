@@ -10,6 +10,8 @@ Static hub page. No framework, no build step. Preview: `python3 -m http.server`.
 
 **Social preview and touch icon:** edit `assets/og/*.html`, then run `scripts/render-images.sh`.
 
+**Static drawings:** `assets/map-lines.svg` and `assets/contours.svg` (the no-JavaScript backdrop) come from `node scripts/build-fallbacks.mjs`; rerun it after changing colours.
+
 **Map goes live:** set `MAP_LIVE = true` in `main.js` (removes the badge, embeds the map).
 
 **Deploy (GitHub Pages):**

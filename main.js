@@ -20,45 +20,9 @@ function random(seed) {
   };
 }
 
-// Invented path lines: loops and out-and-back walks from a shared home point.
-function drawMapPlaceholder(figure) {
-  const rnd = random(27);
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 600 400');
-  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-  svg.setAttribute('aria-hidden', 'true');
-  const add = (d, cls) => {
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', d);
-    path.setAttribute('class', cls);
-    svg.append(path);
-  };
-  let grid = '';
-  for (let x = 50; x < 600; x += 100) grid += `M${x} 0V400`;
-  for (let y = 50; y < 400; y += 100) grid += `M0 ${y}H600`;
-  add(grid, 'grid');
-  for (let i = 0; i < 26; i++) {
-    let x = 290 + (rnd() - 0.5) * 40;
-    let y = 205 + (rnd() - 0.5) * 40;
-    let heading = (i / 26) * Math.PI * 2;
-    const turn = (rnd() - 0.5) * 0.14;
-    const steps = 25 + Math.floor(rnd() * 40);
-    let d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
-    for (let s = 0; s < steps; s++) {
-      heading += turn + (rnd() - 0.5) * 0.9;
-      x += Math.cos(heading) * 7;
-      y += Math.sin(heading) * 6;
-      d += `L${x.toFixed(1)} ${y.toFixed(1)}`;
-    }
-    add(d, i % 7 === 3 ? 'track track-main' : i % 11 === 9 ? 'track track-white' : 'track');
-  }
-  figure.replaceChildren(svg);
-}
-
 function setUpMap() {
   const figure = document.getElementById('map-figure');
-  if (!MAP_LIVE) return drawMapPlaceholder(figure);
+  if (!MAP_LIVE) return; // the static drawing in the HTML stays
   document.getElementById('map-badge').remove();
   // The card only links to the map once it exists.
   const link = el('a', 'stretch', 'Map');
