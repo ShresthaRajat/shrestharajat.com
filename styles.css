@@ -68,8 +68,8 @@ section { padding: 2rem 0; }
 
 .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); }
-.card:not(.card-panel):hover, .card:has(.body:hover), .card:focus-within { border-color: var(--accent); }
-.card:not(.card-panel):hover h3 a, .card-panel .body:hover h3 a, .card:has(.stretch:focus-visible) h3 a { color: var(--accent); }
+.card-live:hover, .card:has(.body:hover), .card:focus-within { border-color: var(--accent); }
+.card-live:hover h3 a, .card-panel .body:hover h3 a, .card:has(.stretch:focus-visible) h3 a { color: var(--accent); }
 .card:has(.stretch:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 .stretch:focus-visible { outline: none; }
 .stretch::after { content: ""; position: absolute; inset: 0; }

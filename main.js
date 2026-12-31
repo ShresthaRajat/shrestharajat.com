@@ -135,6 +135,12 @@ function setUpMap() {
   const figure = document.getElementById('map-figure');
   if (!MAP_LIVE) return drawMapPlaceholder(figure);
   document.getElementById('map-badge').remove();
+  // The card only links to the map once it exists.
+  const link = el('a', 'stretch', 'Map');
+  link.href = 'https://map.shrestharajat.com';
+  link.rel = 'noopener';
+  document.getElementById('map-title').replaceChildren(link);
+  figure.closest('.card').classList.add('card-live');
   const frame = el('iframe');
   frame.title = 'Map of everywhere I have walked, run and ridden';
   frame.loading = 'lazy';
