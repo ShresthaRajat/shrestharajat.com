@@ -307,7 +307,7 @@ function liveMaps(panel, busy, claim) {
 // Done on the raster layer, not with a CSS filter, so that the overlays stay red while it is.
 function grade(card, maps) {
   const paint = () => {
-    const idle = !card.matches(':hover, :focus-within, .awake');
+    const idle = !card.matches(':hover, :has(:focus-visible), .awake');
     for (const map of maps) {
       if (!map.style) continue; // removed
       map.setPaintProperty('scene', 'raster-saturation', idle ? -1 : 0);

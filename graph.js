@@ -64,7 +64,7 @@
   let last = 0; // time of the previous frame, for the fade
   let wake = () => {};
   const card = panel.closest('.card');
-  const inUse = () => card.matches('.awake, :hover, :focus-within');
+  const inUse = () => card.matches('.awake, :hover, :has(:focus-visible)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function tick() {

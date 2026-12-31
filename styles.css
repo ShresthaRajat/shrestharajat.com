@@ -104,7 +104,7 @@ section { padding: 2rem 0; }
 .card-map:not(:has(iframe)) .hint, .card-map:not(:has(iframe)) .views { display: none; }
 /* Pictures in grey until their card is hovered, focused or used (wakeOnUse in main.js). */
 .mutes { filter: var(--idle); transition: filter .25s; }
-.wakes:hover .mutes, .wakes:focus-within .mutes, .wakes.awake .mutes { filter: none; }
+.wakes:hover .mutes, .wakes:has(:focus-visible) .mutes, .wakes.awake .mutes { filter: none; }
 @media (prefers-reduced-motion: reduce) { .mutes { transition: none; } }
 /* Map view switcher: above the card's stretched link. A red underline marks the chosen view. */
 .views { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
@@ -158,7 +158,7 @@ h3 a { text-decoration: none; }
 a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8rem; text-decoration: none; }
 .graph-legend { display: flex; flex-wrap: wrap; gap: 0 .5rem; list-style: none; font-size: .6875rem; padding: .3rem .5rem; border-top: 1px solid var(--line); color: var(--muted); }
 .graph-legend li::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .3rem; border-radius: 50%; background: var(--grey); transition: background-color .25s; }
-.wakes:hover .graph-legend li::before, .wakes:focus-within .graph-legend li::before, .wakes.awake .graph-legend li::before { background: var(--dot); }
+.wakes:hover .graph-legend li::before, .wakes:has(:focus-visible) .graph-legend li::before, .wakes.awake .graph-legend li::before { background: var(--dot); }
 @media (prefers-reduced-motion: reduce) { .graph-legend li::before { transition: none; } }
 
 /* Narrow phones: keep each date tag on one line and the credit off the picture. */
@@ -166,7 +166,7 @@ a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8re
 /* Without JavaScript only the "after" image shows. */
 .compare:not(.ready) + .body .js-hint { display: none; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--idle); transition: filter .25s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.card-flood:hover .compare img, .card-flood:focus-within .compare img, .card-flood.awake .compare img { filter: none; }
+.card-flood:hover .compare img, .card-flood:has(:focus-visible) .compare img, .card-flood.awake .compare img { filter: none; }
 .compare .before, .compare .tag-before, .compare .divider, .compare input { display: none; }
 .compare.ready { touch-action: pan-y; cursor: ew-resize; }
 .compare.ready .before { display: block; clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
@@ -187,7 +187,7 @@ a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8re
    While idle only the red family shows over the grey imagery; in use, the flood map's own status
    colours. Widths are CSS pixels, scaled by --w. */
 .card-flood { --w: 1; --destroyed: var(--highlight); --damaged: #eaa3a9; --road: #d6d6d6; --river: #bdbdbd; }
-.card-flood:hover, .card-flood:focus-within, .card-flood.awake { --destroyed: #dc2626; --damaged: #f59e0b; --road: #fbf7ee; --river: #38bdf8; }
+.card-flood:hover, .card-flood:has(:focus-visible), .card-flood.awake { --destroyed: #dc2626; --damaged: #f59e0b; --road: #fbf7ee; --river: #38bdf8; }
 @media (max-width: 48rem) { .card-flood { --w: .75; } }
 .compare .overlay { clip-path: inset(0 0 0 var(--pos, 50%)); pointer-events: none; }
 .overlay g[hidden] { display: none; }

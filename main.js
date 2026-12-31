@@ -77,11 +77,13 @@ function mapViews() {
 }
 
 // A card whose picture (.mutes) is grey until the card (.wakes) is used. CSS colours it on hover and focus;
-// this keeps it coloured once it has been used, until the card leaves the screen. Returns the waking function.
+// this keeps it coloured once it has been used: until the cursor leaves it, or on touch until it leaves the screen. Returns the waking function.
 function wakeOnUse(card) {
   const wake = () => card.classList.add('awake');
   card.addEventListener('pointerdown', wake);
   card.addEventListener('click', wake);
+  // With a mouse, colour lasts only while the cursor is over the card.
+  card.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') card.classList.remove('awake'); });
   // Nothing is heard from inside a cross-origin frame, but focus moving into it blurs this window.
   window.addEventListener('blur', () => setTimeout(() => {
     const focused = document.activeElement;
