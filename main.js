@@ -37,23 +37,6 @@ function setUpMap() {
   figure.append(frame);
 }
 
-// Milestones below the fold fade in as they arrive. Without this they just show.
-function revealMilestones() {
-  if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const seen = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      target.classList.remove('waiting');
-      seen.unobserve(target);
-    }
-  });
-  for (const item of document.querySelectorAll('.timeline li')) {
-    if (item.getBoundingClientRect().top < window.innerHeight) continue;
-    item.classList.add('waiting');
-    seen.observe(item);
-  }
-}
-
 // Static contour background: marching squares over smoothed value noise.
 function drawContours() {
   const canvas = document.getElementById('contours');
@@ -139,7 +122,6 @@ function drawContours() {
 // 404.html loads this file for the contour background only.
 if (document.getElementById('map-figure')) {
   setUpMap();
-  revealMilestones();
   document.getElementById('year').textContent = new Date().getFullYear();
 }
 // The backdrop can wait until the page has painted.
