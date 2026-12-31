@@ -89,14 +89,14 @@ function drawContours() {
     }
   }
 
-  // Deep red field, glowing index contours every fifth level, one dim white line.
+  // Warm black-on-black field, crimson index contours every fifth level.
   const css = getComputedStyle(document.documentElement);
   const colour = (name) => css.getPropertyValue(name).trim();
-  const red = colour('--accent'), deep = colour('--contour'), white = colour('--ink');
+  const red = colour('--accent'), dark = colour('--contour'), grey = colour('--line-hover'), white = colour('--ink');
   ctx.lineCap = 'round';
   // A faint square grid under the contours.
   ctx.strokeStyle = white;
-  ctx.globalAlpha = 0.03;
+  ctx.globalAlpha = 0.022;
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let x = 40.5; x < width; x += 80) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
@@ -106,11 +106,11 @@ function drawContours() {
     const level = n / 20;
     const index = n % 5 === 0;
     const marked = n === 12;
-    ctx.strokeStyle = marked ? white : index ? red : deep;
-    ctx.globalAlpha = marked ? 0.28 : index ? 0.7 : 1;
-    ctx.lineWidth = index ? 1.3 : 1;
+    ctx.strokeStyle = index ? red : marked ? grey : dark;
+    ctx.globalAlpha = index ? 0.7 : 1;
+    ctx.lineWidth = 1;
     ctx.shadowColor = red;
-    ctx.shadowBlur = index ? 5 * scale : 0;
+    ctx.shadowBlur = index ? scale : 0;
     ctx.beginPath();
     for (let j = 0; j < rows - 1; j++) {
       for (let i = 0; i < cols - 1; i++) {

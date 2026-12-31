@@ -113,13 +113,13 @@ function mapLines() {
       y += Math.sin(heading) * 6;
       d += `L${x.toFixed(1)} ${y.toFixed(1)}`;
     }
-    const style = i % 7 === 3 ? `stroke="${colour('--accent')}" stroke-width="2.2" filter="url(#glow)"`
-      : i % 11 === 9 ? `stroke="${colour('--ink')}" stroke-width="1.2" opacity=".75"`
-        : `stroke="${colour('--dim')}" stroke-width="1.4"`;
+    // One crimson track; a few lighter greys; the rest recede.
+    const style = i === 10 ? `stroke="${colour('--highlight')}" stroke-width="2.4"`
+      : i % 7 === 3 ? `stroke="${colour('--muted')}" stroke-width="1.6"`
+        : `stroke="${colour('--line-hover')}" stroke-width="1.4"`;
     paths.push(`<path d="${d}" ${style}/>`);
   }
-  const glow = `<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="${colour('--accent')}"/></filter>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">${glow}${paths.join('')}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths.join('')}</svg>\n`;
 }
 
 await writeFile(new URL('assets/map-lines.svg', root), mapLines());
