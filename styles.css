@@ -48,7 +48,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-
 main:focus { outline: none; }
 .sheet { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
 
-.label, .social, .fix, .badge, .meta, footer { font-family: var(--mono); }
+.label, .social, .fix, .meta, footer { font-family: var(--mono); }
 .label { font-size: .75rem; letter-spacing: .06em; color: var(--muted); }
 /* A map-label halo: keeps lettering clear of the contour lines, without a glow. */
 .hero-main, .rule, footer { text-shadow: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg); }
@@ -80,9 +80,9 @@ section { padding: 2rem 0; }
 
 .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); }
-.card-live:hover, .card:focus-within { border-color: var(--line-hover); }
+.card:focus-within { border-color: var(--line-hover); }
 .card:has(.body:hover) { border-color: var(--line-hover); }
-.card-live:hover h3 a, .card-panel .body:hover h3 a { text-decoration: underline 1px; }
+.card-panel .body:hover h3 a { text-decoration: underline 1px; }
 /* Ring the whole card where possible; otherwise the title keeps its own ring. */
 @supports selector(:has(a)) {
   .card:has(.stretch:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--accent); }
@@ -94,15 +94,16 @@ section { padding: 2rem 0; }
 .card-map .figure { height: auto; min-height: 21rem; border-bottom: 0; border-right: 1px solid var(--line); }
 .figure svg, .figure iframe, .map-lines { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .map-lines { object-fit: cover; }
-.figure iframe { z-index: 2; }
+.figure iframe { z-index: 2; color-scheme: normal; } /* transparent until loaded, so the drawing shows */
+.card-map:not(:has(iframe)) .hint { display: none; }
 .body { padding: 1.25rem 1.5rem 1.5rem; }
-.card-map .body { align-self: end; padding: 2rem; }
+.card-map .body { justify-content: flex-end; padding: 2rem; }
+.card-map .go { margin-top: 0; }
 h3 { font-size: 2rem; font-weight: 700; line-height: 1.05; letter-spacing: -.03em; margin: .5rem 0 .75rem; }
 h3 a { text-decoration: none; }
 .card-map h3 { font-size: clamp(4rem, 9vw, 7.5rem); font-weight: 700; line-height: .95; letter-spacing: -.055em; }
 .also { margin-top: .75rem; font-size: .95rem; }
 .also a { position: relative; z-index: 1; }
-.badge { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; background: var(--oxblood); color: var(--ink); font-weight: 500; text-transform: uppercase; font-size: .7rem; white-space: nowrap; }
 
 .ln { fill: none; stroke: var(--edge); stroke-width: 1.2; }
 .dot { fill: var(--ink); }
@@ -182,7 +183,6 @@ a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8re
   #contours { display: none; }
   .hero-main, .rule, footer { text-shadow: none; }
   .figure, .thumb, .graph-legend li::before, .line-art::after { forced-color-adjust: none; }
-  .badge { border: 1px solid; }
 }
 
 /* Hairline "index sheet": cells share borders, no shadows. */

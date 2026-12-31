@@ -1,15 +1,5 @@
 'use strict';
 
-// Flip to true once https://map.shrestharajat.com is live.
-const MAP_LIVE = false;
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
-}
-
 // Small seeded generator, so the drawings are the same on every visit.
 function random(seed) {
   return () => {
@@ -20,21 +10,10 @@ function random(seed) {
   };
 }
 
-function setUpMap() {
-  const figure = document.getElementById('map-figure');
-  if (!MAP_LIVE) return; // the static drawing in the HTML stays
-  document.getElementById('map-badge').remove();
-  // The card only links to the map once it exists.
-  const link = el('a', 'stretch', 'Map');
-  link.href = 'https://map.shrestharajat.com';
-  link.rel = 'noopener';
-  document.getElementById('map-title').replaceChildren(link);
-  figure.closest('.card').classList.add('card-live');
-  const frame = el('iframe');
-  frame.title = 'Map of everywhere I have walked, run and ridden';
-  frame.loading = 'lazy';
-  frame.src = 'https://map.shrestharajat.com/?embed=1';
-  figure.append(frame);
+// A frame that cannot be reached would cover the drawing with a browser error page: take it away.
+function checkMap() {
+  const frame = document.getElementById('map-frame');
+  fetch(frame.src, { mode: 'no-cors', referrerPolicy: 'no-referrer' }).catch(() => frame.remove());
 }
 
 // Milestones below the fold fade in as they arrive. Without this they just show.
@@ -138,7 +117,7 @@ function drawContours() {
 
 // 404.html loads this file for the contour background only.
 if (document.getElementById('map-figure')) {
-  setUpMap();
+  checkMap();
   revealMilestones();
   document.getElementById('year').textContent = new Date().getFullYear();
 }

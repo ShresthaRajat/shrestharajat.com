@@ -16,7 +16,7 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 **Social preview and touch icon:** edit `assets/og/*.html`, then run `scripts/render-images.sh`.
 
-**Map goes live:** set `MAP_LIVE = true` in `main.js` (removes the badge, links and embeds the map).
+**Map card:** the panel is an iframe of `https://map.shrestharajat.com/?embed=1` over `assets/map-lines.svg`, and the text below links to the map. The embed uses cooperative gestures (Ctrl/Cmd + scroll to zoom, two fingers to move), so the page still scrolls over it; keep that in the map project. The drawing shows while loading, without JavaScript, and if the map cannot be reached.
 
 **Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes (the `-800` files are the same crops scaled down), CC BY-NC 4.0: non-commercial use only; keep the credit.
 

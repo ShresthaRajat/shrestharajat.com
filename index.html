@@ -42,11 +42,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261231-6">
-  <script src="main.js?v=20261231-6" defer></script>
-  <script src="graph.js?v=20261231-6" defer></script>
-  <script src="compare.js?v=20261231-6" defer></script>
-  <noscript><style>body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(assets/contours.svg) center / cover; }</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=20261231-7">
+  <script src="main.js?v=20261231-7" defer></script>
+  <script src="graph.js?v=20261231-7" defer></script>
+  <script src="compare.js?v=20261231-7" defer></script>
+  <noscript><style>body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(assets/contours.svg) center / cover; } #map-frame, .card-map .hint { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -79,14 +79,20 @@
       <section aria-labelledby="featured-h">
         <h2 id="featured-h" class="rule">Start here</h2>
         <div class="featured">
-          <article class="card card-map">
+          <article class="card card-panel card-map">
             <div class="figure" id="map-figure">
               <img class="map-lines" src="assets/map-lines.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+              <!-- Live map over the drawing, which shows until it loads. It uses cooperative gestures, so it does not trap page scrolling. -->
+              <iframe id="map-frame" src="https://map.shrestharajat.com/?embed=1" title="Interactive map of everywhere I have walked, run and ridden" loading="lazy" referrerpolicy="no-referrer"></iframe>
             </div>
             <div class="body">
-              <p class="label">map.shrestharajat.com <span class="badge" id="map-badge">Launching soon</span></p>
-              <h3 id="map-title">Map</h3>
+              <p class="label">map.shrestharajat.com</p>
+              <h3><a class="stretch" href="https://map.shrestharajat.com" rel="noopener">Map</a></h3>
               <p>Everywhere I've walked, run and ridden, merged into one map.</p>
+              <p class="hint">
+                <span class="for-mouse">Drag the map to pan; Ctrl/&#8984; + scroll to zoom.</span>
+                <span class="for-touch">Move the map with two fingers; pinch to zoom.</span></p>
+              <p class="go" aria-hidden="true">Open the full map &rarr;</p>
             </div>
           </article>
 
