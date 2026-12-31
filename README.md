@@ -14,7 +14,7 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 **Static drawings:** `node scripts/build-fallbacks.mjs` rewrites `assets/map-lines.svg` and `assets/contours.svg` (the no-JavaScript backdrop). Rerun it after changing colours.
 
-**Social preview and touch icon:** edit `assets/og/*.html`, then run `scripts/render-images.sh`.
+**Social preview and touch icon:** edit `assets/og/*.html`, then run `scripts/render-images.sh`. `favicon.ico` (16, 32, 48px) is a raster copy of the inline SVG icon in `index.html`; remake it if that changes.
 
 **Map card:** the panel is an iframe of `https://map.shrestharajat.com/?embed=1` over `assets/map-lines.svg`, and the text below links to the map. The embed uses cooperative gestures (Ctrl/Cmd + scroll to zoom, two fingers to move), so the page still scrolls over it; keep that in the map project. The drawing shows while loading, without JavaScript, and if the map cannot be reached.
 
