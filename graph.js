@@ -336,8 +336,18 @@
   canvas.addEventListener('wheel', (ev) => {
     if (!ev.ctrlKey && !ev.metaKey) return;
     ev.preventDefault();
-    zoom(Math.exp(-Math.max(-50, Math.min(50, ev.deltaY)) * 0.01), point(ev));
+    const delta = ev.deltaY * (ev.deltaMode === 1 ? 16 : 1); // some mice report lines
+    zoom(Math.exp(-Math.max(-50, Math.min(50, delta)) * 0.01), point(ev));
   }, { passive: false });
+  // Safari reports a trackpad pinch as gesture events. A finger pinch also fires
+  // them, but the pointer handlers already zoom for that.
+  let pinched = 1;
+  canvas.addEventListener('gesturestart', (ev) => { ev.preventDefault(); pinched = 1; });
+  canvas.addEventListener('gesturechange', (ev) => {
+    ev.preventDefault();
+    if (!pointers.size) zoom(ev.scale / pinched, point(ev));
+    pinched = ev.scale;
+  });
 
   panel.replaceChildren(canvas, legend, label);
   panel.classList.add('ready');

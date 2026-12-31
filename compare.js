@@ -19,15 +19,25 @@
   };
 
   let active = null;
+  let start = null; // where a finger landed, until its direction is clear
   panel.addEventListener('pointerdown', (ev) => {
     if (ev.button !== 0 || ev.target.closest('a')) return;
     touched = true;
     active = ev.pointerId;
     panel.setPointerCapture(active);
     // A finger may be starting a page scroll, so wait for movement or a tap.
-    if (ev.pointerType !== 'touch') fromPointer(ev);
+    start = ev.pointerType === 'touch' ? { x: ev.clientX, y: ev.clientY } : null;
+    if (!start) fromPointer(ev);
   });
-  panel.addEventListener('pointermove', (ev) => { if (ev.pointerId === active) fromPointer(ev); });
+  panel.addEventListener('pointermove', (ev) => {
+    if (ev.pointerId !== active) return;
+    if (start) {
+      const dx = Math.abs(ev.clientX - start.x);
+      if (dx < 6 || dx < Math.abs(ev.clientY - start.y)) return;
+      start = null;
+    }
+    fromPointer(ev);
+  });
   panel.addEventListener('pointerup', (ev) => {
     if (ev.pointerId !== active) return;
     fromPointer(ev);

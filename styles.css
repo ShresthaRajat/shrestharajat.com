@@ -27,6 +27,8 @@ body {
   color: var(--ink);
   font: 400 1.0625rem/1.55 var(--sans);
   overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 ::selection { background: var(--accent); color: var(--bg); }
@@ -70,10 +72,14 @@ section { padding: 2rem 0; }
 
 .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); }
-.card-live:hover, .card:has(.body:hover), .card:focus-within { border-color: var(--accent); }
-.card-live:hover h3 a, .card-panel .body:hover h3 a, .card:has(.stretch:focus-visible) h3 a { color: var(--accent); }
-.card:has(.stretch:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.stretch:focus-visible { outline: none; }
+.card-live:hover, .card:focus-within { border-color: var(--accent); }
+.card:has(.body:hover) { border-color: var(--accent); }
+.card-live:hover h3 a, .card-panel .body:hover h3 a, .stretch:focus-visible { color: var(--accent); }
+/* Ring the whole card where possible; otherwise the title keeps its own ring. */
+@supports selector(:has(a)) {
+  .card:has(.stretch:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .stretch:focus-visible { outline: none; }
+}
 .stretch::after { content: ""; position: absolute; inset: 0; }
 .card-map { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 .figure { position: relative; height: 12rem; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }
@@ -122,7 +128,7 @@ a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8re
 
 /* Without JavaScript only the "after" image shows. */
 .compare:not(.ready) + .body .js-hint { display: none; }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--plate); transition: filter .25s; user-select: none; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--plate); transition: filter .25s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .compare:hover img, .compare:focus-within img { filter: none; }
 .compare .before, .compare .tag-before, .compare .divider, .compare input { display: none; }
 .compare.ready { touch-action: pan-y; cursor: ew-resize; }
