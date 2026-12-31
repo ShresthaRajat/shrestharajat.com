@@ -23,6 +23,7 @@
   --g4: var(--accent);  --s4: var(--highlight);
   --g5: var(--oxblood); --s5: var(--dust);
   --plate: saturate(.25) contrast(1.06);
+  --idle: grayscale(1) contrast(1.05);
   --sans: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
@@ -103,6 +104,10 @@ section { padding: 2rem 0; }
 .map-lines { object-fit: cover; }
 .figure iframe { z-index: 2; color-scheme: normal; } /* transparent until loaded, so the drawing shows */
 .card-map:not(:has(iframe)) .hint, .card-map:not(:has(iframe)) .views { display: none; }
+/* Pictures in grey until their card is hovered, focused or used (wakeOnUse in main.js). */
+.mutes { filter: var(--idle); transition: filter .25s; }
+.wakes:hover .mutes, .wakes:focus-within .mutes, .wakes.awake .mutes { filter: none; }
+@media (prefers-reduced-motion: reduce) { .mutes { transition: none; } }
 /* Map view switcher: above the card's stretched link. A red underline marks the chosen view. */
 .views { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 .views[hidden] { display: none; }

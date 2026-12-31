@@ -76,6 +76,38 @@ function mapViews() {
   group.hidden = false;
 }
 
+// A card whose picture (.mutes) is grey until the card (.wakes) is used. CSS colours it on hover and focus;
+// this keeps it coloured once it has been used, until the card leaves the screen. Returns the waking function.
+function wakeOnUse(card) {
+  const wake = () => card.classList.add('awake');
+  card.addEventListener('pointerdown', wake);
+  card.addEventListener('click', wake);
+  // Nothing is heard from inside a cross-origin frame, but focus moving into it blurs this window.
+  window.addEventListener('blur', () => setTimeout(() => {
+    const focused = document.activeElement;
+    if (focused?.tagName === 'IFRAME' && card.contains(focused)) wake();
+  }));
+  if (!window.IntersectionObserver) return wake;
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) card.classList.remove('awake');
+  }).observe(card);
+  // Touch screens have no hover: colour also comes once the panel has sat fully in view, unscrolled.
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    let timer;
+    const settle = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const box = card.querySelector('.figure').getBoundingClientRect();
+        if (box.top >= 0 && box.bottom <= window.innerHeight) wake();
+      }, 1500);
+    };
+    window.addEventListener('scroll', settle, { passive: true });
+    window.addEventListener('resize', settle);
+    settle();
+  }
+  return wake;
+}
+
 // Milestones below the fold fade in as they arrive. Without this they just show.
 function revealMilestones() {
   if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -178,6 +210,7 @@ function drawContours() {
 // 404.html loads this file for the contour background only.
 if (document.getElementById('map-figure')) {
   mapViews();
+  wakeOnUse(document.querySelector('.card-map'));
   checkMap();
   revealMilestones();
   document.getElementById('year').textContent = new Date().getFullYear();
