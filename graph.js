@@ -6,20 +6,26 @@
   const panel = document.getElementById('graph');
   if (!panel || !window.ResizeObserver || !window.IntersectionObserver) return;
 
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  // Show the text parts before the data arrives, so nothing jumps when it does.
+  const extras = [document.getElementById('graph-hint'), document.getElementById('top-notes')];
+  const show = (on) => { for (const e of extras) e.hidden = !on; };
+  show(true);
+
   let data;
   try {
     const res = await fetch('assets/graph.json');
-    if (!res.ok) return;
-    data = await res.json();
+    if (res.ok) data = await res.json();
   } catch {
-    return;
+    // Offline or bad JSON: fall through to the static drawing.
   }
+  if (!data?.nodes?.length || !data.edges) return show(false);
 
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx || !data.nodes.length) return;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', `Graph of ${data.nodes.length} linked notes on the blog. Each dot is a note; click one to open it, or use the Blog and notes link below.`);
+  canvas.setAttribute('aria-label', `Graph of ${data.nodes.length} linked notes on the blog. The most connected notes are listed as links below.`);
 
   // Folders by size; the biggest five get their own colour.
   const counts = {};
@@ -187,6 +193,18 @@
   const url = (n) => 'https://blog.shrestharajat.com/' +
     n.slug.replace(/(^|\/)index$/, '$1').split('/').map(encodeURIComponent).join('/');
 
+  // The same notes without the canvas: the ten with the most links.
+  const list = document.querySelector('#top-notes ul');
+  for (const n of [...nodes].sort((a, b) => b.deg - a.deg || a.i - b.i).slice(0, 10)) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = url(n);
+    link.rel = 'noopener';
+    link.textContent = n.title;
+    item.append(link);
+    list.append(item);
+  }
+
   const point = (ev) => {
     const box = canvas.getBoundingClientRect();
     return { x: ev.clientX - box.left, y: ev.clientY - box.top };
@@ -292,8 +310,6 @@
 
   panel.replaceChildren(canvas, legend, label);
   panel.classList.add('ready');
-  const hint = document.getElementById('graph-hint');
-  if (hint) hint.hidden = false;
   readColours();
 
   // Start part-settled, or fully settled when motion is unwelcome.
