@@ -11,7 +11,7 @@
     const pos = Math.max(0, Math.min(100, value));
     panel.style.setProperty('--pos', pos + '%');
     range.value = Math.round(pos);
-    range.setAttribute('aria-valuetext', `${Math.round(pos)}% before, ${100 - Math.round(pos)}% after`);
+    range.setAttribute('aria-valuetext', `Showing ${Math.round(pos)}% before the flood, ${100 - Math.round(pos)}% after`);
   }
   const fromPointer = (ev) => {
     const box = panel.getBoundingClientRect();
@@ -35,6 +35,15 @@
   });
   panel.addEventListener('pointercancel', () => { active = null; });
   range.addEventListener('input', () => { touched = true; set(Number(range.value)); });
+  range.addEventListener('focus', () => { touched = true; });
+  // Arrow keys move in steps of 5; Home and End go to either end.
+  const steps = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -20, PageUp: 20, Home: -100, End: 100 };
+  range.addEventListener('keydown', (ev) => {
+    if (!(ev.key in steps) || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    ev.preventDefault();
+    touched = true;
+    set(Number(range.value) + steps[ev.key]);
+  });
 
   panel.classList.add('ready');
   set(50);

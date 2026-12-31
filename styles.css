@@ -34,7 +34,8 @@ a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickn
 a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 5; background: var(--panel); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 5; background: var(--panel); border: 1px solid var(--accent); padding: .65rem 1rem; }
+main:focus { outline: none; }
 .sheet { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
 
 .label, .social, .fix, .badge, .meta, footer { font-family: var(--mono); }
@@ -123,7 +124,7 @@ h3 a { text-decoration: none; }
 .credit a { pointer-events: auto; }
 .divider { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
 .divider span { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; background: var(--accent); color: var(--bg); border: 2px solid var(--bg); font: 500 1rem/1 var(--mono); }
-.compare.ready input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+.compare.ready input { display: block; position: absolute; left: 0; top: 50%; width: 100%; height: 44px; margin-top: -22px; opacity: 0; pointer-events: none; }
 .compare input:focus-visible ~ .divider span { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* Project thumbnails: a plate at the head of each cell. */
@@ -144,6 +145,18 @@ h3 a { text-decoration: none; }
 .line-art::after { content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: multiply; }
 @media (prefers-reduced-motion: reduce) {
   .thumb img, .compare img { transition: none; }
+}
+
+/* Finger-sized targets for the profile links. */
+@media (max-width: 40rem), (pointer: coarse) {
+  .social a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+}
+/* High-contrast modes: keep the drawings on their own dark ground, drop the backdrop. */
+@media (forced-colors: active) {
+  #contours { display: none; }
+  .hero-main, .rule, footer { text-shadow: none; }
+  .figure, .thumb, .graph-legend li::before, .line-art::after { forced-color-adjust: none; }
+  .badge { border: 1px solid; }
 }
 
 /* Hairline "index sheet": cells share borders, no shadows. */

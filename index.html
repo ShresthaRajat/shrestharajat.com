@@ -73,7 +73,7 @@
       </dl>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section aria-labelledby="featured-h">
         <h2 id="featured-h" class="rule">Start here</h2>
         <div class="featured">
@@ -109,7 +109,7 @@
               <img class="before" src="assets/shots/trisuli-before.webp" width="1200" height="750" loading="lazy" decoding="async" draggable="false" alt="The same view on 5 February 2026, before the flood: a narrow river curving round a densely built town.">
               <span class="tag tag-before" aria-hidden="true">Before &middot; 5 Feb 2026</span>
               <span class="tag tag-after" aria-hidden="true">After &middot; 8 Sep 2026</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Trisuli Bazar before and after divider: move right to see more of the view before the flood">
+              <input type="range" min="0" max="100" value="50" aria-label="Trisuli Bazar before and after comparison: move right to see more of the view before the flood">
               <span class="divider" aria-hidden="true"><span>&#8596;</span></span>
               <p class="credit">Imagery &copy; 2026 Vantor (before via OpenAerialMap) &middot; <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener">CC BY-NC 4.0</a> &middot; cropped</p>
             </div>
@@ -196,7 +196,7 @@
         <h2 id="about-h" class="rule">About</h2>
         <div class="about-grid">
           <p>I'm a cloud engineer in London, originally from Kathmandu. For more than five years I've built resilient infrastructure and data platforms with AWS, Azure, Terraform and Python, with secure CI/CD and an eye on cost. Outside work I like maps, satellite imagery, trekking and recording GPS tracks.</p>
-          <ul class="creds" aria-label="Credentials">
+          <ul class="creds" role="list" aria-label="Credentials">
             <li>AWS Certified Solutions Architect &ndash; Professional</li>
             <li>Microsoft AZ-400 (DevOps Engineer Expert)</li>
             <li>MSc Cyber Security, Distinction</li>
@@ -206,7 +206,7 @@
     </main>
 
     <footer>
-      <ul class="social">
+      <ul class="social" role="list">
         <li><a href="https://github.com/ShresthaRajat" rel="noopener">GitHub</a></li>
         <li><a href="https://linkedin.com/in/shrestharajat" rel="noopener">LinkedIn</a></li>
         <li><a href="https://www.credly.com/users/shrestharajat" rel="noopener">Credly</a></li>
