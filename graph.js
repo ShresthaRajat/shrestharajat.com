@@ -53,7 +53,7 @@
     n.y = radius * Math.sin(angle);
   });
 
-  let width = 0, height = 0, scale = 1, tx = 0, ty = 0;
+  let width = 0, height = 0, scale = 1, tx = 0, ty = 0, home = 0;
   let alpha = 1;
   let autoFit = true, visible = false, frame = 0;
   let aspect = 1.6; // the panel's width over its height, which the layout takes after
@@ -118,6 +118,7 @@
       y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y);
     }
     scale = Math.min((width - 20) / (x1 - x0), (height - 20) / (y1 - y0));
+    home = scale;
     tx = width / 2 - ((x0 + x1) / 2) * scale;
     ty = height / 2 - ((y0 + y1) / 2) * scale;
   }
@@ -171,6 +172,25 @@
       const r = n.r * size * (n === hover ? 1.4 : 1);
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // Titles fade in as the view zooms in, from faint at about twice the fitted size to clear at four times.
+    const depth = Math.min(1, Math.max(0, (scale / (home || scale) - 1.8) / 2.2));
+    if (depth > 0) {
+      // Drawn in screen pixels so the type keeps its size.
+      ctx.save();
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.font = '11px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = colours.ink;
+      for (const n of nodes) {
+        const x = n.x * scale + tx, y = n.y * scale + ty + n.r * size * scale + 4;
+        if (n === hover || x < -80 || x > width + 80 || y < 0 || y > height) continue;
+        ctx.globalAlpha = depth * 0.85 * (!hover || hover.near.has(n) ? 1 : 0.2);
+        ctx.fillText(n.title.length > 30 ? `${n.title.slice(0, 29)}…` : n.title, x, y);
+      }
+      ctx.restore();
     }
 
     if (hover) {
