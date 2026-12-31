@@ -16,7 +16,9 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 **Social preview and touch icon:** edit `assets/og/*.html`, then run `scripts/render-images.sh`. `favicon.ico` (16, 32, 48px) is a raster copy of the inline SVG icon in `index.html`; remake it if that changes.
 
-**Map card:** the panel is an iframe of `https://map.shrestharajat.com/?embed=1` over `assets/map-lines.svg`, and the text below links to the map. The embed uses cooperative gestures (Ctrl/Cmd + scroll to zoom, two fingers to move), so the page still scrolls over it; keep that in the map project. The drawing shows while loading, without JavaScript, and if the map cannot be reached.
+**Map card:** the panel is an iframe of `https://map.shrestharajat.com/?embed=1&view=uk` over `assets/map-lines.svg`, and the text below links to the map. The embed uses cooperative gestures (Ctrl/Cmd + scroll to zoom, two fingers to move), so the page still scrolls over it; keep that in the map project. The drawing shows while loading, without JavaScript, and if the map cannot be reached. The UK, London and Kathmandu buttons send `{ type: 'view', to }` to a map that has posted `{ type: 'map-ready', views }`, and otherwise reload the frame with `?view=`; the table of view names is `MAP_VIEWS` in `main.js`.
+
+To try the card against a local copy of the map, open the local preview with `?map=http://localhost:1234` (ignored on the live site).
 
 **Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes (the `-800` files are the same crops scaled down), CC BY-NC 4.0: non-commercial use only; keep the credit.
 

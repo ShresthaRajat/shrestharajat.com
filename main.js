@@ -12,8 +12,68 @@ function random(seed) {
 
 // A frame that cannot be reached would cover the drawing with a browser error page: take it away.
 function checkMap() {
-  const frame = document.getElementById('map-frame');
-  fetch(frame.src, { mode: 'no-cors', referrerPolicy: 'no-referrer' }).catch(() => frame.remove());
+  const src = document.getElementById('map-frame').src;
+  fetch(src, { mode: 'no-cors', referrerPolicy: 'no-referrer' }).catch(() => document.getElementById('map-frame').remove());
+}
+
+// The Map card's view buttons. For each, the map's names for it, best first; the last is one the map had before it could announce its views.
+const MAP_VIEWS = { uk: ['uk'], london: ['london', 'uk'], kathmandu: ['ktm', 'nepal'] };
+
+function mapViews() {
+  const group = document.getElementById('map-views');
+  let frame = document.getElementById('map-frame');
+  let origin = 'https://map.shrestharajat.com';
+  let announced = null; // view names from the current frame's map-ready message
+  let chosen = null;    // the button last clicked
+  let showing = 'uk';   // the view name last given to the map
+
+  // A new element, not a new src: that would add a step to the Back button.
+  const load = (name) => {
+    const next = frame.cloneNode();
+    next.src = `${origin}/?embed=1&view=${name}`;
+    frame.replaceWith(next);
+    frame = next;
+    announced = null;
+    showing = name;
+  };
+  const best = (key) => announced && MAP_VIEWS[key].find((name) => announced.includes(name));
+  const pan = (name) => {
+    frame.contentWindow.postMessage({ type: 'view', to: name }, origin);
+    showing = name;
+  };
+
+  // ?map=http://localhost:1234 tries a local copy of the map, on a local preview only.
+  const local = ['localhost', '127.0.0.1'];
+  const override = new URLSearchParams(location.search).get('map');
+  if (override && local.includes(location.hostname)) {
+    try {
+      const url = new URL(override);
+      if (local.includes(url.hostname)) {
+        origin = url.origin;
+        load(showing);
+      }
+    } catch (e) { console.warn('Ignoring ?map=', e.message); }
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== origin || event.source !== frame.contentWindow) return;
+    if (event.data?.type !== 'map-ready' || !Array.isArray(event.data.views)) return;
+    announced = event.data.views;
+    // A click made while the map was loading may now have a closer view.
+    const name = chosen && best(chosen);
+    if (name && name !== showing) pan(name);
+  });
+
+  group.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || !frame.isConnected) return;
+    chosen = button.dataset.view;
+    for (const other of group.children) other.setAttribute('aria-pressed', other === button);
+    const name = best(chosen);
+    if (name) pan(name);
+    else load(MAP_VIEWS[chosen].at(-1));
+  });
+  group.hidden = false;
 }
 
 // Milestones below the fold fade in as they arrive. Without this they just show.
@@ -117,6 +177,7 @@ function drawContours() {
 
 // 404.html loads this file for the contour background only.
 if (document.getElementById('map-figure')) {
+  mapViews();
   checkMap();
   revealMilestones();
   document.getElementById('year').textContent = new Date().getFullYear();

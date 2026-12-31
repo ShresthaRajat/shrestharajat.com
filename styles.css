@@ -42,7 +42,7 @@ h1, h2, h3 { color: var(--ink); }
 a { color: inherit; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 a:hover { color: var(--ink); text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 /* Off-white ring for contrast, crimson around it. */
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--accent); }
+a:focus-visible, summary:focus-visible, .views button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--accent); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 5; background: var(--panel); border: 1px solid var(--ink); padding: .65rem 1rem; }
 main:focus { outline: none; }
@@ -101,7 +101,16 @@ section { padding: 2rem 0; }
 .figure svg, .figure iframe, .map-lines { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .map-lines { object-fit: cover; }
 .figure iframe { z-index: 2; color-scheme: normal; } /* transparent until loaded, so the drawing shows */
-.card-map:not(:has(iframe)) .hint { display: none; }
+.card-map:not(:has(iframe)) .hint, .card-map:not(:has(iframe)) .views { display: none; }
+/* Map view switcher: above the card's stretched link. A red underline marks the chosen view. */
+.views { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.views[hidden] { display: none; }
+.views button { position: relative; min-width: 44px; min-height: 36px; padding: 0 .75rem; font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--body); background: none; border: 1px solid var(--line-hover); border-radius: 0; cursor: pointer; }
+.views button:hover { color: var(--ink); border-color: var(--edge); }
+.views button[aria-pressed="true"] { color: var(--ink); }
+.views button[aria-pressed="true"]::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 3px; background: var(--highlight); }
+@media (pointer: coarse) { .views button { min-height: 44px; } }
+@media (forced-colors: active) { .views button[aria-pressed="true"]::after { background: Highlight; } }
 .body { padding: 1.25rem 1.5rem 1.5rem; }
 .card-map .body { justify-content: center; padding: 2rem; }
 .card-map .go { margin-top: 0; }
