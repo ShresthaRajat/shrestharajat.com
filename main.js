@@ -79,7 +79,7 @@ function drawContours() {
   const ctx = canvas.getContext('2d');
   const width = window.innerWidth;
   const height = Math.max(window.innerHeight, screen.height);
-  const scale = window.devicePixelRatio || 1;
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = width * scale;
   canvas.height = height * scale;
   canvas.style.width = width + 'px';
@@ -160,7 +160,11 @@ if (document.getElementById('map-figure')) {
   setUpMap();
   document.getElementById('year').textContent = new Date().getFullYear();
 }
-drawContours();
+// The backdrop can wait until the page has painted.
+const afterPaint = window.requestIdleCallback
+  ? (fn) => requestIdleCallback(fn, { timeout: 500 })
+  : (fn) => requestAnimationFrame(() => setTimeout(fn));
+afterPaint(drawContours);
 
 let lastWidth = window.innerWidth;
 let timer;

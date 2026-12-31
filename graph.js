@@ -132,7 +132,7 @@
   function draw() {
     if (!width || !height) return;
     if (autoFit) fit();
-    const ratio = window.devicePixelRatio || 1;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     ctx.translate(tx, ty);
@@ -349,7 +349,7 @@
   new ResizeObserver(() => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const ratio = window.devicePixelRatio || 1;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     draw();
