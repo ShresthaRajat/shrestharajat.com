@@ -6,7 +6,7 @@ Static hub page. No framework, no build step. Preview: `python3 -m http.server`.
 
 **Refresh the blog graph:** `node scripts/build-graph.mjs` rewrites `assets/graph.json` (titles and links only) from the live blog.
 
-**Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes, CC BY-NC 4.0 (non-commercial use only; keep the credit).
+**Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes (the `-800` files are the same crops scaled down), CC BY-NC 4.0 (non-commercial use only; keep the credit).
 
 **Social preview and touch icon:** edit `assets/og/*.html`, then run `scripts/render-images.sh`.
 
