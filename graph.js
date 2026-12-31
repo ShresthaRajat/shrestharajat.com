@@ -3,6 +3,8 @@
 // Note graph for the blog card: a small hand-rolled force layout on a canvas.
 // Data comes from scripts/build-graph.mjs. The static SVG stays if anything fails.
 (async () => {
+  // Same ?v= as this script's own URL, so the data is refreshed with the code.
+  const version = document.currentScript ? new URL(document.currentScript.src).search : '';
   const panel = document.getElementById('graph');
   if (!panel || !window.ResizeObserver || !window.IntersectionObserver) return;
 
@@ -17,7 +19,7 @@
 
   let data;
   try {
-    const res = await fetch('assets/graph.json');
+    const res = await fetch('assets/graph.json' + version);
     if (res.ok) data = await res.json();
   } catch {
     // Offline or bad JSON: fall through to the static drawing.
