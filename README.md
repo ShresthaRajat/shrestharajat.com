@@ -4,6 +4,8 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 **Add a project:** copy one `<li>` in the `projects` list in `index.html`. For a screenshot, put a 16:10 WebP (about 800px wide) in `assets/shots/` and give the `<img>` a useful `alt`. Give repeated link text such as "Code" an `aria-label` with the project name.
 
+**Headline:** the `lede` line marked HEADLINE in `index.html` and in `assets/og/og.html`; after changing it, run `scripts/render-images.sh`.
+
 **Milestones:** edit the list marked MILESTONES in `index.html`, oldest first.
 
 **After changing CSS, JS or `graph.json`:** bump the `?v=` value in `index.html` and `404.html` so browsers fetch the new files.
