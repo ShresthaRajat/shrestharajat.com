@@ -89,7 +89,7 @@
     const get = (name) => css.getPropertyValue(name).trim();
     colours = {
       groups: [0, 1, 2, 3, 4, 5].map((i) => get(`--g${i}`)),
-      edge: get('--line'), accent: get('--accent'),
+      edge: get('--edge'), accent: get('--accent'), ink: get('--ink'),
     };
   }
 
@@ -140,7 +140,7 @@
 
     for (const n of nodes) {
       ctx.globalAlpha = !hover || n === hover || hover.near.has(n) ? 1 : 0.25;
-      ctx.fillStyle = n === hover ? colours.accent : colours.groups[n.g];
+      ctx.fillStyle = n === hover ? colours.ink : colours.groups[n.g];
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r * size * (n === hover ? 1.4 : 1), 0, Math.PI * 2);
       ctx.fill();
@@ -311,8 +311,4 @@
     visible = entry.isIntersecting;
     request();
   }).observe(panel);
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    readColours();
-    request();
-  });
 })();

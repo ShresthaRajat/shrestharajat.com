@@ -5,7 +5,7 @@ const MAP_LIVE = false;
 
 // One object per card. The first link is the main one. kind is 'Live' or 'Code'.
 // Give a card a screenshot with image (16:10) and alt, or else a drawing with motif.
-// lineArt: true blends a black-on-white image into either theme.
+// lineArt: true inks a black-on-white image for the dark theme.
 const PROJECTS = [
   { name: 'aaLu-Pannu', blurb: 'A Minecraft world rendered with Overviewer, to pan and zoom in the browser.', tag: 'Minecraft Overviewer', kind: 'Live',
     image: 'assets/shots/aalu-pannu.webp', alt: 'Isometric render of the Minecraft world: forest, lakes and rocky ground on a floating slab.',
@@ -177,12 +177,23 @@ function drawContours() {
     }
   }
 
+  // Lime-to-cyan field, brighter index contours every fifth level, one magenta line.
   const css = getComputedStyle(document.documentElement);
+  const colour = (name) => css.getPropertyValue(name).trim();
+  const blend = ctx.createLinearGradient(0, 0, width, Math.min(height, width * 1.2));
+  blend.addColorStop(0.25, colour('--accent'));
+  blend.addColorStop(0.95, colour('--cyan'));
+  const hot = colour('--hot');
+  ctx.lineCap = 'round';
   for (let n = 1; n < 20; n++) {
     const level = n / 20;
     const index = n % 5 === 0;
-    ctx.strokeStyle = css.getPropertyValue(index ? '--contour-index' : '--contour');
-    ctx.lineWidth = index ? 1.4 : 1;
+    const marked = n === 12;
+    ctx.strokeStyle = marked ? hot : blend;
+    ctx.globalAlpha = marked ? 0.85 : index ? 0.6 : 0.22;
+    ctx.lineWidth = marked || index ? 1.6 : 1;
+    ctx.shadowColor = marked ? hot : colour('--accent');
+    ctx.shadowBlur = marked ? 12 * scale : index ? 6 * scale : 0;
     ctx.beginPath();
     for (let j = 0; j < rows - 1; j++) {
       for (let i = 0; i < cols - 1; i++) {
@@ -208,10 +219,13 @@ function drawContours() {
   }
 }
 
-renderProjects();
-setUpMap();
+// 404.html loads this file for the contour background only.
+if (document.getElementById('projects')) {
+  renderProjects();
+  setUpMap();
+  document.getElementById('year').textContent = new Date().getFullYear();
+}
 drawContours();
-document.getElementById('year').textContent = new Date().getFullYear();
 
 let lastWidth = window.innerWidth;
 let timer;
@@ -223,4 +237,3 @@ window.addEventListener('resize', () => {
     drawContours();
   }, 200);
 });
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawContours);
