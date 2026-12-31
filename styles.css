@@ -16,12 +16,9 @@
   --dust: #c98b8f;      /* the rare small red text */
   --contour: #221e1e;
   /* Graph folders: a fill and an outline each, one of the two at 3:1 or better. */
-  --g0: var(--line);    --s0: var(--edge);
-  --g1: var(--muted);   --s1: var(--muted);
-  --g2: var(--ink);     --s2: var(--ink);
-  --g3: var(--dust);    --s3: var(--dust);
-  --g4: var(--accent);  --s4: var(--highlight);
-  --g5: var(--oxblood); --s5: var(--dust);
+  /* Note graph. Idle: greys as light as each colour. In use: one hue per folder, the biggest first. */
+  --i0: #727272; --i1: #9d9d9d; --i2: #b5b5b5; --i3: #cecece; --i4: #a2a2a2; --i5: #efefef;
+  --g0: #77716e; --g1: #5b9dff; --g2: #ff9f43; --g3: #5ee6a8; --g4: #ff6fb5; --g5: #fff09a;
   --plate: saturate(.25) contrast(1.06);
   --idle: grayscale(1) contrast(1.05);
   --sans: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
@@ -156,7 +153,9 @@ h3 a { text-decoration: none; }
 /* A dot picked by touch: its title is the link that opens it. */
 a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8rem; text-decoration: none; }
 .graph-legend { display: flex; flex-wrap: wrap; gap: 0 .7rem; list-style: none; padding: .3rem .6rem; border-top: 1px solid var(--line); color: var(--muted); }
-.graph-legend li::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .3rem; border-radius: 50%; background: var(--dot); border: 1.5px solid var(--ring); }
+.graph-legend li::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .3rem; border-radius: 50%; background: var(--grey); transition: background-color .25s; }
+.wakes:hover .graph-legend li::before, .wakes:focus-within .graph-legend li::before, .wakes.awake .graph-legend li::before { background: var(--dot); }
+@media (prefers-reduced-motion: reduce) { .graph-legend li::before { transition: none; } }
 
 /* Without JavaScript only the "after" image shows. */
 .compare:not(.ready) + .body .js-hint { display: none; }

@@ -60,6 +60,11 @@
   let hover = null, dragged = null;
   let picked = null; // the dot selected by a first tap
   let colours = {};
+  let tone = 0; // 0 is the idle greys, 1 the folder colours
+  let last = 0; // time of the previous frame, for the fade
+  let wake = () => {};
+  const card = panel.closest('.card');
+  const inUse = () => card.matches('.awake, :hover, :focus-within');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function tick() {
@@ -97,9 +102,11 @@
   function readColours() {
     const css = getComputedStyle(panel);
     const get = (name) => css.getPropertyValue(name).trim();
+    const rgb = (name) => get(name).match(/\w\w/g).map((pair) => parseInt(pair, 16));
     colours = {
-      groups: [0, 1, 2, 3, 4, 5].map((i) => get(`--g${i}`)),
-      rings: [0, 1, 2, 3, 4, 5].map((i) => get(`--s${i}`)),
+      groups: [0, 1, 2, 3, 4, 5].map((i) => rgb(`--g${i}`)),
+      idle: [0, 1, 2, 3, 4, 5].map((i) => rgb(`--i${i}`)),
+      red: rgb('--highlight'),
       edge: get('--line-hover'), near: get('--muted'), accent: get('--highlight'), ink: get('--ink'),
     };
   }
@@ -153,18 +160,17 @@
     }
     ctx.stroke();
 
+    // Between idle and in use. While idle, only the most connected notes are red.
+    const mix = (a, b) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * tone))})`;
+    const fills = colours.groups.map((c, i) => mix(colours.idle[i], c));
+    const hubFills = colours.groups.map((c) => mix(colours.red, c));
     for (const n of nodes) {
       ctx.globalAlpha = !hover || n === hover || hover.near.has(n) ? 1 : 0.25;
-      ctx.fillStyle = n === hover ? colours.ink : colours.groups[n.g];
+      ctx.fillStyle = n === hover ? colours.ink : (hubs.has(n) ? hubFills : fills)[n.g];
       ctx.beginPath();
       const r = n.r * size * (n === hover ? 1.4 : 1);
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fill();
-      if (n !== hover && colours.rings[n.g] !== colours.groups[n.g]) {
-        ctx.strokeStyle = colours.rings[n.g];
-        ctx.lineWidth = Math.max(1.2 / scale, r * 0.3);
-        ctx.stroke();
-      }
     }
 
     if (hover) {
@@ -188,13 +194,17 @@
   }
 
   // One animation loop, which stops once the layout has cooled or is off screen.
-  function loop() {
+  function loop(now) {
     frame = 0;
     if (!visible) return;
     const running = alpha > 0.015 && !still.matches;
     if (running) tick();
+    const target = inUse() ? 1 : 0;
+    const step = still.matches ? 1 : Math.min(50, now - (last || now - 16)) / 250;
+    tone = target > tone ? Math.min(target, tone + step) : Math.max(target, tone - step);
     draw();
-    if (running) request();
+    last = tone === target ? 0 : now;
+    if (running || tone !== target) request();
   }
   function request() {
     if (!frame && visible) frame = requestAnimationFrame(loop);
@@ -207,7 +217,7 @@
     const item = document.createElement('li');
     const group = i === top.length ? 0 : i + 1;
     item.style.setProperty('--dot', `var(--g${group})`);
-    item.style.setProperty('--ring', `var(--s${group})`);
+    item.style.setProperty('--grey', `var(--i${group})`);
     item.textContent = name.replace(/-Architecture$/, '').replace(/-/g, ' ');
     legend.append(item);
   });
@@ -217,7 +227,8 @@
 
   // The same notes without the canvas: the ten with the most links.
   const list = document.querySelector('#top-notes ul');
-  for (const n of [...nodes].sort((a, b) => b.deg - a.deg || a.i - b.i).slice(0, 10)) {
+  const hubs = new Set([...nodes].sort((a, b) => b.deg - a.deg || a.i - b.i).slice(0, 10));
+  for (const n of hubs) {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url(n);
@@ -242,6 +253,7 @@
     return best;
   }
   function setHover(n) {
+    if (n) wake();
     if (n !== picked) picked = null;
     canvas.style.cursor = n ? 'pointer' : 'grab';
     if (n === hover) return;
@@ -249,6 +261,7 @@
     request();
   }
   function zoom(factor, centre) {
+    wake();
     const next = Math.max(0.15, Math.min(6, scale * factor));
     tx = centre.x - ((centre.x - tx) / scale) * next;
     ty = centre.y - ((centre.y - ty) / scale) * next;
@@ -378,6 +391,10 @@
     }
     draw();
   }).observe(canvas);
+  // The card comes into colour on hover, focus or use; redraw whenever that may have changed.
+  wake = wakeOnUse(card);
+  for (const type of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) card.addEventListener(type, () => setTimeout(request));
+  new MutationObserver(request).observe(card, { attributes: true, attributeFilter: ['class'] });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     request();
