@@ -211,6 +211,7 @@ function drawContours() {
 if (document.getElementById('map-figure')) {
   mapViews();
   wakeOnUse(document.querySelector('.card-map'));
+  wakeOnUse(document.querySelector('.card-flood'));
   checkMap();
   revealMilestones();
   document.getElementById('year').textContent = new Date().getFullYear();
