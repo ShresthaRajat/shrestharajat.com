@@ -3,86 +3,11 @@
 // Flip to true once https://map.shrestharajat.com is live.
 const MAP_LIVE = false;
 
-// One object per card. The first link is the main one. kind is 'Live' or 'Code'.
-// Give a card a screenshot with image (16:10) and alt, or else a drawing with motif.
-// lineArt: true inks a black-on-white image for the dark theme.
-const PROJECTS = [
-  { name: 'aaLu-Pannu', blurb: 'A Minecraft world rendered with Overviewer, to pan and zoom in the browser.', tag: 'Minecraft Overviewer', kind: 'Live',
-    image: 'assets/shots/aalu-pannu.webp', alt: 'Isometric render of the Minecraft world: forest, lakes and rocky ground on a floating slab.',
-    links: [['Open the world map', 'https://shrestharajat.github.io/aaLu-Pannu/'], ['Code', 'https://github.com/ShresthaRajat/aaLu-Pannu']] },
-  { name: 'mazer', blurb: 'A maze generator in Flask and MongoDB, with tests, CI and Docker.', tag: 'Python', kind: 'Code',
-    image: 'assets/shots/mazer.webp', alt: 'A square maze of nested black walls, produced by mazer.', lineArt: true,
-    links: [['Repository', 'https://github.com/ShresthaRajat/mazer']] },
-  { name: 'Cheppu Travels', blurb: 'A responsive website for a travel company planning trips around Nepal.', tag: 'HTML, CSS, JS', kind: 'Live',
-    image: 'assets/shots/cheppu-travels.webp', alt: 'Cheppu Travels home page: the headline Some places stay with you over a mountain valley.',
-    links: [['chepputravels.com', 'https://chepputravels.com'], ['Code', 'https://github.com/ShresthaRajat/chepputravels']] },
-  { name: '8-puzzle solver', blurb: 'Solves the sliding 8-puzzle with a breadth-first search. An exercise in learning TypeScript.', tag: 'TypeScript', kind: 'Code',
-    motif: 'puzzle',
-    links: [['Repository', 'https://github.com/ShresthaRajat/8puzzle_Ts']] },
-  { name: 'Infrastructure as code', blurb: 'Two Terraform demos: Nginx on AWS EC2, and a Flask app with Docker and Kubernetes.', tag: 'Terraform', kind: 'Code',
-    motif: 'infra',
-    links: [['terraform101', 'https://github.com/ShresthaRajat/terraform101'], ['terraform-k8-flask-demo', 'https://github.com/ShresthaRajat/terraform-k8-flask-demo']] },
-  { name: 'Open source', blurb: 'Small merged pull requests: library definitions for CodersRank, and my entry on two Nepali developer community listings.', tag: 'Pull requests', kind: 'Code',
-    motif: 'merge',
-    links: [['CodersRank: PyQt', 'https://github.com/codersrank-org/libraries/pull/63'], ['GraphQL', 'https://github.com/codersrank-org/libraries/pull/62'], ['Graphene', 'https://github.com/codersrank-org/libraries/pull/61'], ['PythonNepal', 'https://github.com/PythonNepal/pythonnepal.github.io/pull/62'], ['nepal-it-pool', 'https://github.com/ujwaldhakal/nepal-it-pool/pull/45']] },
-];
-
-// Line drawings for cards without a screenshot, on a 320 x 200 sheet.
-const tile = (n, i) => {
-  const x = 88 + (i % 3) * 50, y = 28 + Math.floor(i / 3) * 50;
-  return `<rect class="${n ? 'ln' : 'gap'}" x="${x}" y="${y}" width="44" height="44"/>` +
-    (n ? `<text x="${x + 22}" y="${y + 28}">${n}</text>` : '');
-};
-const host = (x) => `<rect class="ln" x="${x}" y="114" width="60" height="30"/>` +
-  `<path class="ln" d="M${x + 10} 124h24M${x + 10} 134h24"/>` +
-  `<circle class="dot" cx="${x + 48}" cy="129" r="3"/><circle class="dot" cx="${x + 30}" cy="166" r="4"/>`;
-const commit = ([x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="6"/>`;
-const MOTIFS = {
-  puzzle: [1, 2, 3, 4, 0, 6, 7, 5, 8].map(tile).join(''),
-  infra: '<path class="ln" d="M160 52V84M70 114V84H250V114M160 84V114M70 144V166M160 144V166M250 144V166"/>' +
-    '<rect class="hot" x="136" y="24" width="48" height="28"/>' + [40, 130, 220].map(host).join(''),
-  merge: '<path class="ln" d="M20 140H300M70 140C100 140 100 70 130 70H190C220 70 220 140 250 140M110 140C135 140 135 172 160 172H200"/>' +
-    [[30, 140], [70, 140], [110, 140], [185, 140], [295, 140], [140, 70], [185, 70], [180, 172]].map(commit).join('') +
-    '<circle class="hot" cx="250" cy="140" r="10"/>',
-};
-
-// The media slot at the head of a project cell.
-function media(p) {
-  const box = el('div', p.lineArt ? 'thumb line-art' : 'thumb');
-  if (p.image) {
-    const img = el('img');
-    Object.assign(img, { width: 800, height: 500, loading: 'lazy', decoding: 'async', alt: p.alt || '' });
-    img.src = p.image;
-    box.append(img);
-  } else {
-    box.innerHTML = `<svg viewBox="0 0 320 200" aria-hidden="true">${MOTIFS[p.motif] || ''}</svg>`;
-  }
-  return box;
-}
-
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text) node.textContent = text;
   return node;
-}
-
-function renderProjects() {
-  const list = document.getElementById('projects');
-  for (const p of PROJECTS) {
-    const item = el('li');
-    const links = el('p', 'links');
-    for (const [label, url] of p.links) {
-      const a = el('a', '', label);
-      a.href = url;
-      a.rel = 'noopener';
-      links.append(a);
-    }
-    const meta = el('p', 'meta');
-    meta.append(el('span', '', p.tag), el('span', 'kind-' + p.kind.toLowerCase(), p.kind));
-    item.append(media(p), el('h3', '', p.name), el('p', '', p.blurb), links, meta);
-    list.append(item);
-  }
 }
 
 // Small seeded generator, so the drawings are the same on every visit.
@@ -226,8 +151,7 @@ function drawContours() {
 }
 
 // 404.html loads this file for the contour background only.
-if (document.getElementById('projects')) {
-  renderProjects();
+if (document.getElementById('map-figure')) {
   setUpMap();
   document.getElementById('year').textContent = new Date().getFullYear();
 }

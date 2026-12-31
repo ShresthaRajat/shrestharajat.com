@@ -2,7 +2,7 @@
 
 Static hub page. No framework, no build step. Preview: `python3 -m http.server`.
 
-**Add a project:** add one object to `PROJECTS` in `main.js`. For a screenshot, put a 16:10 WebP (about 800px wide) in `assets/shots/` and set `image` and `alt`.
+**Add a project:** copy one `<li>` in the `projects` list in `index.html`. For a screenshot, put a 16:10 WebP (about 800px wide) in `assets/shots/` and give the `<img>` a useful `alt`. Give repeated link text such as "Code" an `aria-label` with the project name.
 
 **Refresh the blog graph:** `node scripts/build-graph.mjs` rewrites `assets/graph.json` (titles and links only) from the live blog.
 

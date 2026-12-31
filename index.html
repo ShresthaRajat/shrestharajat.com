@@ -126,8 +126,70 @@
 
       <section aria-labelledby="more-h">
         <h2 id="more-h" class="rule">More projects</h2>
-        <ul class="projects" id="projects"></ul>
-        <noscript><p>The project list needs JavaScript. You can see everything on <a href="https://github.com/ShresthaRajat" rel="noopener">my GitHub profile</a>.</p></noscript>
+        <!-- One <li> per project. Screenshot: a 16:10 WebP in assets/shots/, or an inline drawing. -->
+        <ul class="projects" role="list">
+          <li>
+            <div class="thumb"><img width="800" height="500" loading="lazy" decoding="async" alt="Isometric render of the Minecraft world: forest, lakes and rocky ground on a floating slab." src="assets/shots/aalu-pannu.webp"></div>
+            <h3>aaLu-Pannu</h3>
+            <p>A Minecraft world rendered with Overviewer, to pan and zoom in the browser.</p>
+            <p class="links">
+              <a href="https://shrestharajat.github.io/aaLu-Pannu/" rel="noopener">Open the world map</a>
+              <a href="https://github.com/ShresthaRajat/aaLu-Pannu" rel="noopener" aria-label="aaLu-Pannu source code">Code</a>
+            </p>
+            <p class="meta"><span>Minecraft Overviewer</span><span class="kind-live">Live</span></p>
+          </li>
+          <li>
+            <div class="thumb line-art"><img width="800" height="500" loading="lazy" decoding="async" alt="A square maze of nested black walls, produced by mazer." src="assets/shots/mazer.webp"></div>
+            <h3>mazer</h3>
+            <p>A maze generator in Flask and MongoDB, with tests, CI and Docker.</p>
+            <p class="links">
+              <a href="https://github.com/ShresthaRajat/mazer" rel="noopener" aria-label="mazer repository">Repository</a>
+            </p>
+            <p class="meta"><span>Python</span><span class="kind-code">Code</span></p>
+          </li>
+          <li>
+            <div class="thumb"><img width="800" height="500" loading="lazy" decoding="async" alt="Cheppu Travels home page: the headline Some places stay with you over a mountain valley." src="assets/shots/cheppu-travels.webp"></div>
+            <h3>Cheppu Travels</h3>
+            <p>A responsive website for a travel company planning trips around Nepal.</p>
+            <p class="links">
+              <a href="https://chepputravels.com" rel="noopener">chepputravels.com</a>
+              <a href="https://github.com/ShresthaRajat/chepputravels" rel="noopener" aria-label="Cheppu Travels source code">Code</a>
+            </p>
+            <p class="meta"><span>HTML, CSS, JS</span><span class="kind-live">Live</span></p>
+          </li>
+          <li>
+            <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="ln" x="88" y="28" width="44" height="44"/><text x="110" y="56">1</text><rect class="ln" x="138" y="28" width="44" height="44"/><text x="160" y="56">2</text><rect class="ln" x="188" y="28" width="44" height="44"/><text x="210" y="56">3</text><rect class="ln" x="88" y="78" width="44" height="44"/><text x="110" y="106">4</text><rect class="gap" x="138" y="78" width="44" height="44"/><rect class="ln" x="188" y="78" width="44" height="44"/><text x="210" y="106">6</text><rect class="ln" x="88" y="128" width="44" height="44"/><text x="110" y="156">7</text><rect class="ln" x="138" y="128" width="44" height="44"/><text x="160" y="156">5</text><rect class="ln" x="188" y="128" width="44" height="44"/><text x="210" y="156">8</text></svg></div>
+            <h3>8-puzzle solver</h3>
+            <p>Solves the sliding 8-puzzle with a breadth-first search. An exercise in learning TypeScript.</p>
+            <p class="links">
+              <a href="https://github.com/ShresthaRajat/8puzzle_Ts" rel="noopener" aria-label="8-puzzle solver repository">Repository</a>
+            </p>
+            <p class="meta"><span>TypeScript</span><span class="kind-code">Code</span></p>
+          </li>
+          <li>
+            <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M160 52V84M70 114V84H250V114M160 84V114M70 144V166M160 144V166M250 144V166"/><rect class="hot" x="136" y="24" width="48" height="28"/><rect class="ln" x="40" y="114" width="60" height="30"/><path class="ln" d="M50 124h24M50 134h24"/><circle class="dot" cx="88" cy="129" r="3"/><circle class="dot" cx="70" cy="166" r="4"/><rect class="ln" x="130" y="114" width="60" height="30"/><path class="ln" d="M140 124h24M140 134h24"/><circle class="dot" cx="178" cy="129" r="3"/><circle class="dot" cx="160" cy="166" r="4"/><rect class="ln" x="220" y="114" width="60" height="30"/><path class="ln" d="M230 124h24M230 134h24"/><circle class="dot" cx="268" cy="129" r="3"/><circle class="dot" cx="250" cy="166" r="4"/></svg></div>
+            <h3>Infrastructure as code</h3>
+            <p>Two Terraform demos: Nginx on AWS EC2, and a Flask app with Docker and Kubernetes.</p>
+            <p class="links">
+              <a href="https://github.com/ShresthaRajat/terraform101" rel="noopener">terraform101</a>
+              <a href="https://github.com/ShresthaRajat/terraform-k8-flask-demo" rel="noopener">terraform-k8-flask-demo</a>
+            </p>
+            <p class="meta"><span>Terraform</span><span class="kind-code">Code</span></p>
+          </li>
+          <li>
+            <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M20 140H300M70 140C100 140 100 70 130 70H190C220 70 220 140 250 140M110 140C135 140 135 172 160 172H200"/><circle class="dot" cx="30" cy="140" r="6"/><circle class="dot" cx="70" cy="140" r="6"/><circle class="dot" cx="110" cy="140" r="6"/><circle class="dot" cx="185" cy="140" r="6"/><circle class="dot" cx="295" cy="140" r="6"/><circle class="dot" cx="140" cy="70" r="6"/><circle class="dot" cx="185" cy="70" r="6"/><circle class="dot" cx="180" cy="172" r="6"/><circle class="hot" cx="250" cy="140" r="10"/></svg></div>
+            <h3>Open source</h3>
+            <p>Small merged pull requests: library definitions for CodersRank, and my entry on two Nepali developer community listings.</p>
+            <p class="links">
+              <a href="https://github.com/codersrank-org/libraries/pull/63" rel="noopener" aria-label="CodersRank: PyQt pull request">CodersRank: PyQt</a>
+              <a href="https://github.com/codersrank-org/libraries/pull/62" rel="noopener" aria-label="GraphQL pull request to CodersRank">GraphQL</a>
+              <a href="https://github.com/codersrank-org/libraries/pull/61" rel="noopener" aria-label="Graphene pull request to CodersRank">Graphene</a>
+              <a href="https://github.com/PythonNepal/pythonnepal.github.io/pull/62" rel="noopener" aria-label="PythonNepal pull request">PythonNepal</a>
+              <a href="https://github.com/ujwaldhakal/nepal-it-pool/pull/45" rel="noopener" aria-label="nepal-it-pool pull request">nepal-it-pool</a>
+            </p>
+            <p class="meta"><span>Pull requests</span><span class="kind-code">Code</span></p>
+          </li>
+        </ul>
       </section>
 
       <section class="about" aria-labelledby="about-h">
