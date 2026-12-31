@@ -5,6 +5,9 @@
 // snapshot), as published in the flood map's repository. OpenStreetMap contributors, ODbL 1.0.
 // The output is a derived database under the same licence.
 //
+// Two files come out: flood-overlay.json, in the images' pixels, for the static slider; and
+// flood-overlay.geo.json, in longitude and latitude, for the live maps, over the wider WIDE area.
+//
 // Georeferencing: assets/shots/trisuli-*.webp are a 1:1 cut of the flood map's zoom-17 Web
 // Mercator imagery tiles (pre_legion_20260205 and post_wv02_20260908_ef5510), with the top
 // left corner at world pixel CROP.x, CROP.y. The -800 files are the same cut scaled down.
@@ -19,7 +22,10 @@ const DAMAGE = 'hot_flood_npl/destroyed_features_osm.geojson';
 const WATER = 'hot_flood_npl/waterways_osm.geojson';
 const ROADS = 'tiles/hot_flood_npl'; // layer roads_osm; these tiles keep highway and status
 const ROAD_ZOOM = 15;
+// The pan limit of the live maps: the bounds of the "before" imagery (BOUNDS in compare.js).
+const WIDE = [85.12962, 27.9016, 85.17426, 27.95013]; // W S E N
 const OUT = new URL('../assets/flood-overlay.json', import.meta.url);
+const GEO_OUT = new URL('../assets/flood-overlay.geo.json', import.meta.url);
 
 const WORLD = 256 * 2 ** CROP.z;
 const project = ([lon, lat]) => [
@@ -33,22 +39,27 @@ const unproject = (x, y) => [
 const [west, north] = unproject(0, 0);
 const [east, south] = unproject(CROP.w, CROP.h);
 
-const get = async (path) => {
+const get = async (path, optional) => {
   const res = await fetch(`${SITE}/${path}`);
+  if (optional && res.status === 404) return null;
   if (!res.ok) throw new Error(`${res.status} ${path}`);
   return Buffer.from(await res.arrayBuffer());
 };
 
 // Clipping, to a frame slightly larger than the image so that cut ends stay out of sight.
 const M = 8;
-const EDGES = [[0, -M, 1], [0, CROP.w + M, -1], [1, -M, 1], [1, CROP.h + M, -1]];
+const frame = (x0, y0, x1, y1) => [[0, x0, 1], [0, x1, -1], [1, y0, 1], [1, y1, -1]];
+const EDGES = frame(-M, -M, CROP.w + M, CROP.h + M);
+const [wideLeft, wideBottom] = project([WIDE[0], WIDE[1]]);
+const [wideRight, wideTop] = project([WIDE[2], WIDE[3]]);
+const WIDE_EDGES = frame(wideLeft, wideTop, wideRight, wideBottom);
 const inside = (p, [axis, at, sign]) => (p[axis] - at) * sign >= 0;
 const cross = (a, b, [axis, at]) => {
   const t = (at - a[axis]) / (b[axis] - a[axis]);
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 };
-function clipRing(ring) {
-  for (const edge of EDGES) {
+function clipRing(ring, edges) {
+  for (const edge of edges) {
     const out = [];
     ring.forEach((b, i) => {
       const a = ring.at(i - 1);
@@ -61,9 +72,9 @@ function clipRing(ring) {
   }
   return ring;
 }
-function clipLine(line) {
+function clipLine(line, edges) {
   let parts = [line];
-  for (const edge of EDGES) {
+  for (const edge of edges) {
     const next = [];
     for (const part of parts) {
       let run = [];
@@ -105,30 +116,52 @@ function path(pts, close) {
   const steps = p.slice(1).map((q, i) => `${q[0] - p[i][0]} ${q[1] - p[i][1]}`).join(' ');
   return `M${p[0].join(' ')}l${steps}${close ? 'z' : ''}`.replace(/ -/g, '-');
 }
-const linePath = (coords) => clipLine(coords.map(project)).map((l) => path(simplify(l, 1.2), false)).join('');
-function ringPath(coords) {
-  const ring = clipRing(coords.map(project));
-  if (ring.length < 3) return '';
+// Clipped and simplified pixel points of a line's parts, or of a ring. The tolerance is in image
+// pixels (about 1 m each); the wider file is coarser, to keep it under 150 KB.
+const TOL = 1.2;
+const WIDE_TOL = 4;
+const lineParts = (coords, edges, tol) => clipLine(coords.map(project), edges).map((l) => simplify(l, tol));
+function ringPoints(coords, edges, tol) {
+  const ring = clipRing(coords.map(project), edges);
+  if (ring.length < 3) return [];
   // Simplify a closed ring as two halves, so that it cannot collapse onto one point.
   const half = ring.length >> 1;
-  return path([...simplify(ring.slice(0, half + 1), 1.2), ...simplify([...ring.slice(half), ring[0]], 1.2).slice(1)], true);
+  return [...simplify(ring.slice(0, half + 1), tol), ...simplify([...ring.slice(half), ring[0]], tol).slice(1)];
 }
+const linePath = (coords) => lineParts(coords, EDGES, TOL).map((l) => path(l, false)).join('');
+const ringPath = (coords) => path(ringPoints(coords, EDGES, TOL), true);
 const visible = ([x, y]) => x >= 0 && x <= CROP.w && y >= 0 && y <= CROP.h;
+
+// Back to longitude and latitude, to 5 decimals (about a metre).
+const lonLat = (p) => unproject(...p).map((v) => Number(v.toFixed(5)));
+const geoRing = (coords) => {
+  const ring = ringPoints(coords, WIDE_EDGES, WIDE_TOL).map(lonLat);
+  return ring.length > 2 ? [...ring, ring[0]] : null;
+};
+const wide = {}; // "layer style Type" -> coordinates of one Multi* geometry
+function addWide(layer, style, type, parts) {
+  if (parts.length) (wide[`${layer} ${style} ${type}`] ??= []).push(...parts);
+}
 
 const layers = {};
 const counts = {};
-// Adds one feature to layers[layer][style]. Closed lines become areas when `areas` is set.
+// Adds one feature to layers[layer][style] and to `wide`. Closed lines become areas when `areas` is set.
 function add(layer, style, geometry, areas) {
   const { type, coordinates: c } = geometry;
   let d = '';
   if (type === 'Point') {
     const p = project(c);
     if (visible(p)) d = `M${Math.round(p[0])} ${Math.round(p[1])}h0`;
-  } else if (type === 'LineString') {
-    const closed = c.length > 3 && c[0].join() === c.at(-1).join();
-    d = areas && closed ? ringPath(c) : linePath(c);
-  } else if (type === 'Polygon') d = c.map(ringPath).join('');
-  else { // Multi*
+    if (WIDE_EDGES.every((edge) => inside(p, edge))) addWide(layer, style, 'MultiPoint', [lonLat(p)]);
+  } else if (type === 'LineString' && !(areas && c.length > 3 && c[0].join() === c.at(-1).join())) {
+    d = linePath(c);
+    addWide(layer, style, 'MultiLineString', lineParts(c, WIDE_EDGES, WIDE_TOL).map((l) => l.map(lonLat)));
+  } else if (type === 'LineString' || type === 'Polygon') {
+    const rings = type === 'Polygon' ? c : [c];
+    d = rings.map(ringPath).join('');
+    const geo = rings.map(geoRing);
+    if (geo[0]) addWide(layer, style, 'MultiPolygon', [geo.filter(Boolean)]);
+  } else { // Multi*
     for (const part of c) add(layer, style, { type: type.slice(5), coordinates: part }, areas);
     return;
   }
@@ -166,8 +199,8 @@ const tile = (lon, lat) => [
   Math.floor(((lon + 180) / 360) * 2 ** ROAD_ZOOM),
   Math.floor(((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * 2 ** ROAD_ZOOM),
 ];
-const [tx0, ty0] = tile(west, north);
-const [tx1, ty1] = tile(east, south);
+const [tx0, ty0] = tile(WIDE[0], WIDE[3]);
+const [tx1, ty1] = tile(WIDE[2], WIDE[1]);
 const HALF = 20037508.342789244;
 const span = (2 * HALF) / 2 ** ROAD_ZOOM;
 const work = mkdtempSync(join(tmpdir(), 'flood-overlay-'));
@@ -183,7 +216,11 @@ try {
       const dir = join(work, String(ROAD_ZOOM), String(x));
       mkdirSync(dir, { recursive: true });
       const file = join(dir, `${y}.pbf`);
-      writeFileSync(file, await get(`${ROADS}/${ROAD_ZOOM}/${x}/${y}.pbf`));
+      const pbf = await get(`${ROADS}/${ROAD_ZOOM}/${x}/${y}.pbf`, true); // no tile: no roads there
+      if (!pbf) { console.log('no road tile', x, y); continue; }
+      writeFileSync(file, pbf);
+      // A tile with no roads in it has no such layer, which ogr2ogr treats as an error.
+      if (!execFileSync('ogrinfo', ['-q', file], { encoding: 'utf8' }).includes('roads_osm')) continue;
       const [left, top] = [-HALF + x * span, HALF - y * span];
       const out = join(work, `${x}-${y}.geojson`);
       execFileSync('ogr2ogr', ['-f', 'GeoJSON', out, file, 'roads_osm', '-t_srs', 'EPSG:4326',
@@ -211,3 +248,17 @@ writeFileSync(OUT, json + '\n');
 console.log('bbox W S E N', west, south, east, north);
 console.log(counts);
 console.log(`${OUT.pathname}: ${json.length} bytes`);
+
+const geo = JSON.stringify({
+  type: 'FeatureCollection',
+  licence: 'ODbL 1.0',
+  attribution: '© Humanitarian OpenStreetMap Team, OpenStreetMap contributors (ODbL)',
+  source: 'https://data.humdata.org/dataset/hot_flood_npl',
+  bbox: WIDE,
+  features: Object.entries(wide).map(([key, coordinates]) => {
+    const [l, style, type] = key.split(' ');
+    return { type: 'Feature', properties: { l, s: style }, geometry: { type, coordinates } };
+  }),
+});
+writeFileSync(GEO_OUT, geo + '\n');
+console.log(`${GEO_OUT.pathname}: ${Buffer.byteLength(geo)} bytes`);

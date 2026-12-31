@@ -42,10 +42,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261231-16">
-  <script src="main.js?v=20261231-16" defer></script>
-  <script src="graph.js?v=20261231-16" defer></script>
-  <script src="compare.js?v=20261231-16" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261231-17">
+  <script src="main.js?v=20261231-17" defer></script>
+  <script src="graph.js?v=20261231-17" defer></script>
+  <script src="compare.js?v=20261231-17" defer></script>
   <noscript><style>body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(assets/contours.svg) center / cover; } #map-frame, .card-map .hint { display: none; }</style></noscript>
 </head>
 <body>
@@ -139,6 +139,11 @@
               <img class="before" src="assets/shots/trisuli-before.webp" srcset="assets/shots/trisuli-before-800.webp 800w, assets/shots/trisuli-before.webp 1200w" sizes="(max-width: 48rem) calc(100vw - 2rem), (max-width: 72rem) 46vw, 33rem" width="1200" height="750" loading="lazy" decoding="async" draggable="false" alt="The same view on 5 February 2026, before the flood: a narrow river curving round a densely built town.">
               <span class="tag tag-before" aria-hidden="true">Before &middot; <span>5 Feb 2026</span></span>
               <span class="tag tag-after" aria-hidden="true">After &middot; <span>8 Sep 2026</span></span>
+              <div class="zoom" role="group" aria-label="Zoom and pan" hidden>
+                <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+                <button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+                <button type="button" data-zoom="0" aria-label="Reset view">Reset</button>
+              </div>
               <input type="range" min="0" max="100" value="50" aria-label="Trisuli Bazar before and after comparison: move right to see more of the view before the flood">
               <span class="divider" aria-hidden="true"><span>&#8596;</span></span>
               <p class="credit">Imagery &copy; 2026 Vantor (before via OpenAerialMap) &middot; <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener">CC BY-NC 4.0</a> &middot; cropped</p>
@@ -159,7 +164,10 @@
               </div>
               <p class="label">Satellite imagery &middot; Nepal</p>
               <h3><a class="stretch" href="https://shrestharajat.github.io/nepal-flood-map/" rel="noopener">Nepal flood map</a></h3>
-              <p>Before and after satellite imagery and damage data for the August 2026 glacier-collapse flood on the Bhote Koshi and Trishuli rivers. <span class="js-hint">Drag to compare Trisuli Bazar before and after; damage, roads and rivers are drawn on the after side.</span></p>
+              <p>Before and after satellite imagery and damage data for the August 2026 glacier-collapse flood on the Bhote Koshi and Trishuli rivers. <span class="js-hint">Compare Trisuli Bazar before and after; damage, roads and rivers are drawn on the after side.</span></p>
+              <p class="hint live-hint">
+                <span class="for-mouse">Drag the handle to compare. Drag the image to pan; Ctrl/&#8984; + scroll to zoom.</span>
+                <span class="for-touch">Drag the handle to compare. Two fingers to pan and zoom.</span></p>
               <p class="also">Earlier version: <a href="https://shrestharajat.github.io/trisuli-flood-map/" rel="noopener">Trisuli Bazar swipe map</a></p>
               <p class="go" aria-hidden="true">Open the full map &rarr;</p>
             </div>
