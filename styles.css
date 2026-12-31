@@ -132,6 +132,9 @@ h3 a { text-decoration: none; }
 /* Interactive panels: only the text below them is the card's link. */
 .card-panel .figure { height: auto; aspect-ratio: 16 / 10; }
 .card-panel .body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+/* Beside the taller flood card, the map takes the spare height rather than leaving its text a gap. */
+.card-map.card-panel .figure { flex: 1 0 auto; }
+.card-map.card-panel .body { flex: none; }
 .go { margin-top: auto; padding-top: 1rem; font-family: var(--mono); font-size: .8rem; color: var(--body); }
 .hint { margin-top: .75rem; font-size: .9rem; color: var(--muted); }
 
