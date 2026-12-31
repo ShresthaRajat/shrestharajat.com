@@ -6,7 +6,7 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 **Headline:** one of several, picked on each load and never the same twice running (click it for the next). Add or remove `[first sentence, second sentence]` pairs in the list marked HEADLINES in `index.html`. Keep new ones no longer than the longest there, or check the `.lede` `min-height` in `styles.css`. The first is the default without JavaScript: it is also in the paragraph above the list and in `assets/og/og.html` (after changing that one, run `scripts/render-images.sh`).
 
-**Milestones:** the list marked MILESTONES in `index.html`, oldest first. Certification entries link to their Credly badge and use its name and issue date.
+**Milestones:** the list marked MILESTONES in `index.html`, oldest first. Each has a year and a kind tag (Role, Education, Certification, Project, Trek). Certification entries link to their Credly badge and use its name and issue date.
 
 **After changing CSS, JS, `graph.json` or `flood-overlay.json`:** bump the `?v=` value in `index.html` and `404.html` so browsers fetch the new files.
 
