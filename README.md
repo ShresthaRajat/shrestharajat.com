@@ -4,7 +4,7 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 **Add a project:** copy one `<li>` in the `projects` list in `index.html`. For a screenshot, put a 16:10 WebP (about 800px wide) in `assets/shots/` and give the `<img>` a useful `alt`. Give repeated link text such as "Code" an `aria-label` with the project name.
 
-**Headline:** the `lede` line marked HEADLINE in `index.html` and in `assets/og/og.html`; after changing it, run `scripts/render-images.sh`.
+**Headline:** one of several, picked on each load and never the same twice running (click it for the next). Add or remove `[first sentence, second sentence]` pairs in the list marked HEADLINES in `index.html`. Keep new ones no longer than the longest there, or check the `.lede` `min-height` in `styles.css`. The first is the default without JavaScript: it is also in the paragraph above the list and in `assets/og/og.html` (after changing that one, run `scripts/render-images.sh`).
 
 **Milestones:** the list marked MILESTONES in `index.html`, oldest first. Certification entries link to their Credly badge and use its name and issue date.
 

@@ -57,8 +57,39 @@
       <div class="hero-main">
         <p class="label">Cloud engineer &middot; London</p>
         <h1>Rajat <span>Shrestha</span></h1>
-        <!-- HEADLINE: also in assets/og/og.html -->
-        <p class="lede"><span>One brain cell.</span> <span>Highly available.</span></p>
+        <!-- HEADLINE: the first one, also in assets/og/og.html. The script below swaps in another before first paint. -->
+        <p class="lede" id="lede"><span>One brain cell.</span> <span>Highly available.</span></p>
+        <script>
+          (function () {
+            // HEADLINES: two sentences each. Keep the first the same as the paragraph above.
+            var lines = [
+              ['One brain cell.', 'Highly available.'],
+              ['Zero downtime.', 'Zero thoughts.'],
+              ['Uptime: 99.9%.', 'Brain cells: 1.'],
+              ['Pushes to prod.', 'Knocks things off tables.'],
+              ['Lands on feet.', 'Deploys on Fridays.'],
+              ['No thoughts.', 'Just terraform apply.'],
+              ['Stateless by design.', 'Clueless by choice.'],
+              ['Works on my machine.', 'Sleeps on my keyboard.'],
+              ['Single point of failure.', 'Fully redundant ego.'],
+              ['Autoscaling confidence.', 'Fixed-size brain.'],
+              ['Chaos engineering,', 'but make it personal.']
+            ];
+            var n = lines.length, lede = document.getElementById('lede'), last = -1, i;
+            function show(next) {
+              i = next;
+              lede.children[0].textContent = lines[i][0];
+              lede.children[1].textContent = lines[i][1];
+              try { localStorage.setItem('headline', i); } catch (e) {}
+            }
+            try { last = parseInt(localStorage.getItem('headline'), 10); } catch (e) {}
+            var forced = parseInt(new URLSearchParams(location.search).get('h'), 10);
+            if (forced >= 1 && forced <= n) show(forced - 1);
+            else if (last >= 0 && last < n) show((last + 1 + Math.floor(Math.random() * (n - 1))) % n);
+            else show(Math.floor(Math.random() * n));
+            lede.addEventListener('click', function () { show((i + 1) % n); });
+          })();
+        </script>
         <p class="intro">I build infrastructure and data platforms for a living, mostly on AWS and Azure. I grew up in Kathmandu and live in London.</p>
         <nav aria-label="Profiles">
           <ul class="social">
