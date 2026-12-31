@@ -42,10 +42,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261231-9">
-  <script src="main.js?v=20261231-9" defer></script>
-  <script src="graph.js?v=20261231-9" defer></script>
-  <script src="compare.js?v=20261231-9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261231-10">
+  <script src="main.js?v=20261231-10" defer></script>
+  <script src="graph.js?v=20261231-10" defer></script>
+  <script src="compare.js?v=20261231-10" defer></script>
   <noscript><style>body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(assets/contours.svg) center / cover; } #map-frame, .card-map .hint { display: none; }</style></noscript>
 </head>
 <body>
@@ -167,9 +167,22 @@
               <p class="credit">Imagery &copy; 2026 Vantor (before via OpenAerialMap) &middot; <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener">CC BY-NC 4.0</a> &middot; cropped</p>
             </div>
             <div class="body">
+              <div class="overlay-controls" id="overlay-controls" hidden>
+                <div class="views" role="group" aria-label="Overlays on the after image">
+                  <button type="button" data-layer="damage" aria-pressed="true">Damage</button>
+                  <button type="button" data-layer="roads" aria-pressed="false">Roads</button>
+                  <button type="button" data-layer="rivers" aria-pressed="false">Rivers</button>
+                </div>
+                <ul class="legend" aria-label="Damage levels">
+                  <li class="destroyed">Destroyed</li>
+                  <li class="damaged">Damaged</li>
+                </ul>
+                <p class="river-note" hidden>Rivers are as mapped; the flood moved the channel in places.</p>
+                <p class="overlay-credit">Overlays: &copy; Humanitarian OpenStreetMap Team, OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="license noopener">ODbL</a>) via <a href="https://data.humdata.org/dataset/hot_flood_npl" rel="noopener">HDX</a></p>
+              </div>
               <p class="label">Satellite imagery &middot; Nepal</p>
               <h3><a class="stretch" href="https://shrestharajat.github.io/nepal-flood-map/" rel="noopener">Nepal flood map</a></h3>
-              <p>Before and after satellite imagery and damage data for the August 2026 glacier-collapse flood on the Bhote Koshi and Trishuli rivers. <span class="js-hint">Drag to compare Trisuli Bazar before and after.</span></p>
+              <p>Before and after satellite imagery and damage data for the August 2026 glacier-collapse flood on the Bhote Koshi and Trishuli rivers. <span class="js-hint">Drag to compare Trisuli Bazar before and after; damage, roads and rivers are drawn on the after side.</span></p>
               <p class="also">Earlier version: <a href="https://shrestharajat.github.io/trisuli-flood-map/" rel="noopener">Trisuli Bazar swipe map</a></p>
               <p class="go" aria-hidden="true">Open the full map &rarr;</p>
             </div>

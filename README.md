@@ -20,6 +20,8 @@ Static hub page on GitHub Pages. No framework, no build step. Preview: `python3 
 
 To try the card against a local copy of the map, open the local preview with `?map=http://localhost:1234` (ignored on the live site).
 
-**Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes (the `-800` files are the same crops scaled down), CC BY-NC 4.0: non-commercial use only; keep the credit.
+**Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes (the `-800` files are the same crops scaled down), CC BY-NC 4.0: non-commercial use only; keep the credit. They are a 1:1 cut of the flood map's zoom-17 tiles (world pixel 24713018, 14064516, 1200 x 750).
+
+**Flood overlays:** `node scripts/build-flood-overlay.mjs` (needs GDAL) rewrites `assets/flood-overlay.json`, the damage, road and river paths drawn over the "after" side of the slider, in the images' pixels. It reads the flood map's published HOT/HDX data (OpenStreetMap contributors, ODbL, so the output is ODbL too; keep the credit). After rerunning it, bump the `?v=` on the fetch in `compare.js`, and on the scripts in `index.html`.
 
 **Old blog addresses:** `node scripts/build-redirects.mjs` writes a small redirect page at each address the blog used to have on this domain (notes, folder listings, tags), and lists them in `scripts/redirects-manifest.json`. Rerun it after adding, renaming or removing notes, then commit the result. Don't edit the stubs or add them to `sitemap.xml`. If DNS fails locally, save the blog's `sitemap.xml` and `static/contentIndex.json` and pass them with `--sitemap` and `--content-index`.

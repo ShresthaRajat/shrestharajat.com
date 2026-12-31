@@ -57,6 +57,7 @@
 
   panel.classList.add('ready');
   set(50);
+  overlays(panel);
 
   // One gentle nudge when first seen, to show that the divider moves.
   if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -76,3 +77,57 @@
   }, { threshold: 0.7 });
   seen.observe(panel);
 })();
+
+// Damage, roads and rivers over the "after" side, from scripts/build-flood-overlay.mjs.
+// Path data is in the images' own pixels; "slice" crops it the way object-fit: cover crops them.
+async function overlays(panel) {
+  const controls = document.getElementById('overlay-controls');
+  if (!controls) return;
+  let data;
+  try {
+    const res = await fetch('assets/flood-overlay.json?v=20261231-10');
+    if (!res.ok) return;
+    data = await res.json();
+  } catch {
+    return;
+  }
+  const make = (name, attrs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    return el;
+  };
+  const svg = make('svg', { class: 'overlay', viewBox: `0 0 ${data.size.join(' ')}`, preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' });
+  // Bottom to top, both for layers and for the styles within one.
+  const order = {
+    rivers: ['area', 'channel', 'river'],
+    roads: ['pathGone', 'minorGone', 'middleGone', 'majorGone', 'path', 'minor', 'middle', 'major'],
+    damage: ['damagedArea', 'destroyedArea', 'damagedLine', 'destroyedLine', 'damagedPoint', 'destroyedPoint'],
+  };
+  for (const [layer, styles] of Object.entries(order)) {
+    const group = make('g', { class: layer });
+    const present = styles.filter((style) => data[layer]?.[style]);
+    // All the dark casings first, so that they never cut across a neighbour's colour.
+    for (const style of present) group.append(make('path', { class: `casing ${style}`, d: data[layer][style] }));
+    for (const style of present) group.append(make('path', { class: style, d: data[layer][style] }));
+    svg.append(group);
+  }
+  panel.insertBefore(svg, panel.querySelector('.tag'));
+
+  const buttons = controls.querySelectorAll('button');
+  const show = () => {
+    for (const button of buttons) {
+      const on = button.getAttribute('aria-pressed') === 'true';
+      svg.querySelector('.' + button.dataset.layer).toggleAttribute('hidden', !on);
+      if (button.dataset.layer === 'damage') controls.querySelector('.legend').hidden = !on;
+      if (button.dataset.layer === 'rivers') controls.querySelector('.river-note').hidden = !on;
+    }
+  };
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+      show();
+    });
+  }
+  show();
+  controls.hidden = false;
+}

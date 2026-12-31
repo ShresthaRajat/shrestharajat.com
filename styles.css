@@ -169,6 +169,53 @@ a.graph-label.tap { pointer-events: auto; padding: .8rem .75rem; font-size: .8re
 .compare.ready input { display: block; position: absolute; left: 0; top: 50%; width: 100%; height: 44px; margin-top: -22px; opacity: 0; pointer-events: none; }
 .compare input:focus-visible ~ .divider span { outline: 3px solid var(--ink); outline-offset: 2px; }
 
+/* Overlays on the "after" side only: cut at the divider, where the "before" image ends.
+   Damage colours are the flood map's own status colours. Widths are CSS pixels at any size. */
+.compare .overlay { clip-path: inset(0 0 0 var(--pos, 50%)); pointer-events: none; }
+.overlay g[hidden] { display: none; }
+.overlay path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.overlay .rivers .area { fill: rgba(56, 189, 248, .3); stroke: #38bdf8; stroke-width: 1px; }
+.overlay .rivers .casing.area { stroke-width: 2.5px; }
+.overlay .river { stroke: #38bdf8; stroke-width: 2.5px; }
+.overlay .casing.river { stroke-width: 4.5px; }
+.overlay .channel { stroke: #38bdf8; stroke-width: 1.5px; }
+.overlay .casing.channel { stroke-width: 3.5px; }
+.overlay .roads path { stroke: #fbf7ee; }
+.overlay .major, .overlay .majorGone { stroke-width: 2.5px; }
+.overlay .casing.major, .overlay .casing.majorGone { stroke-width: 4.5px; }
+.overlay .middle, .overlay .middleGone { stroke-width: 1.8px; }
+.overlay .casing.middle, .overlay .casing.middleGone { stroke-width: 3.6px; }
+.overlay .minor, .overlay .minorGone { stroke-width: 1px; }
+.overlay .casing.minor, .overlay .casing.minorGone { stroke-width: 2.6px; }
+.overlay .path { stroke-width: .8px; stroke-dasharray: 3 3; }
+.overlay .pathGone { stroke-width: .8px; }
+.overlay .casing.path, .overlay .casing.pathGone { stroke-width: 2.2px; stroke-dasharray: 3 3; }
+/* Stretches recorded as destroyed: broken lines. */
+.overlay .majorGone, .overlay .middleGone, .overlay .minorGone, .overlay .pathGone { stroke-dasharray: 2 4; }
+.overlay .damagedArea { fill: rgba(245, 158, 11, .35); stroke: #f59e0b; stroke-width: 1px; }
+.overlay .destroyedArea { fill: rgba(220, 38, 38, .4); stroke: #dc2626; stroke-width: 1px; }
+.overlay .casing.damagedArea, .overlay .casing.destroyedArea { stroke-width: 2.5px; }
+.overlay .damagedLine { stroke: #f59e0b; stroke-width: 2px; }
+.overlay .destroyedLine { stroke: #dc2626; stroke-width: 2px; }
+.overlay .casing.damagedLine, .overlay .casing.destroyedLine { stroke-width: 4px; }
+.overlay .damagedPoint { stroke: #f59e0b; stroke-width: 5px; }
+.overlay .destroyedPoint { stroke: #dc2626; stroke-width: 5px; }
+.overlay .casing.damagedPoint, .overlay .casing.destroyedPoint { stroke-width: 7px; }
+/* Last, and more specific, so that no colour rule above repaints a casing. */
+.overlay g path.casing { fill: none; stroke: rgba(0, 0, 0, .7); }
+.overlay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+.overlay-controls[hidden] { display: none; }
+.overlay-controls .views { margin-top: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 0 .75rem; list-style: none; font: 400 .75rem/1.4 var(--mono); color: var(--body); }
+.legend[hidden] { display: none; }
+.legend li::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .35rem; border: 1px solid #000; background: #dc2626; }
+.legend .damaged::before { background: #f59e0b; }
+.river-note { flex-basis: 100%; font: 400 .75rem/1.5 var(--mono); color: var(--body); }
+.river-note[hidden] { display: none; }
+.overlay-credit { flex-basis: 100%; margin: 0; font: 400 .75rem/1.5 var(--mono); color: var(--muted); }
+.overlay-credit a { position: relative; z-index: 1; }
+@media (forced-colors: active) { .legend li::before { forced-color-adjust: none; } }
+
 /* Project thumbnails: a plate at the head of each cell. */
 .thumb { aspect-ratio: 16 / 10; margin: -1.25rem -1.25rem .5rem; border-bottom: 1px solid var(--line); overflow: hidden; }
 .thumb img, .thumb svg { display: block; width: 100%; height: 100%; }
