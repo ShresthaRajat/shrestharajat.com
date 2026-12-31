@@ -1,0 +1,59 @@
+'use strict';
+
+// Before/after swipe. --pos is the share of the frame, from the left, showing "before".
+(() => {
+  const panel = document.getElementById('compare');
+  if (!panel) return;
+  const range = panel.querySelector('input');
+  let touched = false;
+
+  function set(value) {
+    const pos = Math.max(0, Math.min(100, value));
+    panel.style.setProperty('--pos', pos + '%');
+    range.value = Math.round(pos);
+    range.setAttribute('aria-valuetext', `${Math.round(pos)}% before, ${100 - Math.round(pos)}% after`);
+  }
+  const fromPointer = (ev) => {
+    const box = panel.getBoundingClientRect();
+    set(((ev.clientX - box.left) / box.width) * 100);
+  };
+
+  let active = null;
+  panel.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== 0 || ev.target.closest('a')) return;
+    touched = true;
+    active = ev.pointerId;
+    panel.setPointerCapture(active);
+    // A finger may be starting a page scroll, so wait for movement or a tap.
+    if (ev.pointerType !== 'touch') fromPointer(ev);
+  });
+  panel.addEventListener('pointermove', (ev) => { if (ev.pointerId === active) fromPointer(ev); });
+  panel.addEventListener('pointerup', (ev) => {
+    if (ev.pointerId !== active) return;
+    fromPointer(ev);
+    active = null;
+  });
+  panel.addEventListener('pointercancel', () => { active = null; });
+  range.addEventListener('input', () => { touched = true; set(Number(range.value)); });
+
+  panel.classList.add('ready');
+  set(50);
+
+  // One gentle nudge when first seen, to show that the divider moves.
+  if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const seen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    let start;
+    const step = (now) => {
+      if (touched) return;
+      start ??= now;
+      const t = Math.min(1, (now - start) / 1400);
+      set(50 + Math.sin(t * Math.PI * 2) * 9 * (1 - t / 2));
+      if (t < 1) requestAnimationFrame(step);
+      else set(50);
+    };
+    setTimeout(() => requestAnimationFrame(step), 500);
+  }, { threshold: 0.7 });
+  seen.observe(panel);
+})();

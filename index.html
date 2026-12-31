@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
+  <script src="graph.js" defer></script>
+  <script src="compare.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,8 +63,8 @@
             </div>
           </article>
 
-          <article class="card">
-            <div class="figure">
+          <article class="card card-panel">
+            <div class="figure graph" id="graph">
               <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <g class="ln"><path d="M60 140 130 80 205 118 262 52 340 90M130 80 118 30 205 118 190 172 278 150 340 90M262 52 278 150M60 140 190 172M205 118 278 150M118 30 262 52M340 90 372 160 278 150M60 140 34 62 118 30"/></g>
                 <g class="dot"><circle cx="60" cy="140" r="5"/><circle cx="130" cy="80" r="7"/><circle cx="118" cy="30" r="4"/><circle cx="262" cy="52" r="6"/><circle cx="340" cy="90" r="5"/><circle cx="190" cy="172" r="4"/><circle cx="278" cy="150" r="7"/><circle cx="372" cy="160" r="4"/><circle cx="34" cy="62" r="4"/></g>
@@ -73,24 +75,27 @@
               <p class="label">blog.shrestharajat.com</p>
               <h3><a class="stretch" href="https://blog.shrestharajat.com" rel="noopener">Blog and notes</a></h3>
               <p>A digital garden of about 365 notes on cloud, security and DevOps, built with Quartz.</p>
+              <p class="hint" id="graph-hint" hidden>Each dot is a note: click or tap one to read it. Drag to move; pinch or Ctrl/&#8984; + scroll to zoom.</p>
+              <p class="go" aria-hidden="true">Open the blog &rarr;</p>
             </div>
           </article>
 
-          <article class="card">
-            <div class="figure">
-              <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <path class="flood" d="M150-10C170 30 130 55 165 90S250 120 235 160 260 200 270 215L320 215C305 185 270 175 280 140S225 100 205 75 210 25 190-10Z"/>
-                <g class="ln"><path d="M-10 40C50 30 90 60 130 50M-10 75C50 60 80 100 135 95M-10 115C60 95 100 150 180 140M-10 160C50 140 100 190 200 185M230 30C280 50 330 20 410 45M250 70C300 90 350 55 410 85M300 125C340 135 370 105 410 125M330 175C360 180 390 155 410 165"/></g>
-                <path class="river" d="M170-10C188 30 150 55 185 85S262 115 255 155 285 195 295 215"/>
-                <path class="swipe" d="M200 0V200"/>
-                <circle class="hot" cx="200" cy="100" r="8"/>
-              </svg>
+          <article class="card card-panel">
+            <div class="figure compare" id="compare">
+              <img class="after" src="assets/shots/trisuli-after.webp" width="1200" height="750" decoding="async" draggable="false" alt="Trisuli Bazar from above on 8 September 2026, after the flood: a wide bed of grey sediment and brown water where much of the riverside town stood.">
+              <img class="before" src="assets/shots/trisuli-before.webp" width="1200" height="750" loading="lazy" decoding="async" draggable="false" alt="The same view on 5 February 2026, before the flood: a narrow river curving round a densely built town.">
+              <span class="tag tag-before" aria-hidden="true">Before &middot; 5 Feb 2026</span>
+              <span class="tag tag-after" aria-hidden="true">After &middot; 8 Sep 2026</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Trisuli Bazar before and after divider: move right to see more of the view before the flood">
+              <span class="divider" aria-hidden="true"><span>&#8596;</span></span>
+              <p class="credit">Imagery &copy; 2026 Vantor (before via OpenAerialMap) &middot; <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener">CC BY-NC 4.0</a> &middot; cropped</p>
             </div>
             <div class="body">
               <p class="label">Live map &middot; 28&deg;N 85&deg;E</p>
               <h3><a class="stretch" href="https://shrestharajat.github.io/nepal-flood-map/" rel="noopener">Nepal flood map</a></h3>
-              <p>Before and after satellite imagery and damage data for the August 2026 glacier-collapse flood on the Bhote Koshi and Trishuli rivers.</p>
+              <p>Before and after satellite imagery and damage data for the August 2026 glacier-collapse flood on the Bhote Koshi and Trishuli rivers. <span class="js-hint">Drag to compare Trisuli Bazar before and after.</span></p>
               <p class="also">Earlier version: <a href="https://shrestharajat.github.io/trisuli-flood-map/" rel="noopener">Trisuli Bazar swipe map</a></p>
+              <p class="go" aria-hidden="true">Open the full map &rarr;</p>
             </div>
           </article>
         </div>

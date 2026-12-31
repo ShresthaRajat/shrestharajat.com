@@ -2,7 +2,11 @@
 
 Static hub page. No framework, no build step. Preview: `python3 -m http.server`.
 
-**Add a project:** add one object to `PROJECTS` in `main.js`.
+**Add a project:** add one object to `PROJECTS` in `main.js`. For a screenshot, put a 16:10 WebP (about 800px wide) in `assets/shots/` and set `image` and `alt`.
+
+**Refresh the blog graph:** `node scripts/build-graph.mjs` rewrites `assets/graph.json` (titles and links only) from the live blog.
+
+**Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes, CC BY-NC 4.0 (non-commercial use only; keep the credit).
 
 **Map goes live:** set `MAP_LIVE = true` in `main.js` (removes the badge, embeds the map).
 
