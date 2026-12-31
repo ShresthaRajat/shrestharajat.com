@@ -55,6 +55,7 @@
   let alpha = 1;
   let autoFit = true, visible = false, frame = 0;
   let hover = null, dragged = null;
+  let picked = null; // the dot selected by a first tap
   let colours = {};
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -110,13 +111,17 @@
     ty = height / 2 - ((y0 + y1) / 2) * scale;
   }
 
-  const label = document.createElement('p');
+  const label = document.createElement('a');
   label.className = 'graph-label';
+  label.rel = 'noopener';
+  label.tabIndex = -1;
   label.hidden = true;
   function placeLabel() {
     label.hidden = !hover;
     if (!hover) return;
     label.textContent = hover.title;
+    label.href = url(hover);
+    label.classList.toggle('tap', hover === picked);
     const x = hover.x * scale + tx, y = hover.y * scale + ty;
     const w = label.offsetWidth, h = label.offsetHeight;
     label.style.left = Math.max(4, Math.min(width - w - 4, x - w / 2)) + 'px';
@@ -212,14 +217,15 @@
   function nodeAt(p, touch) {
     let best = null, bestD = Infinity;
     for (const n of nodes) {
-      const d = Math.hypot(n.x * scale + tx - p.x, n.y * scale + ty - p.y);
-      if (d < bestD && d <= Math.max(n.r * Math.max(scale, 0.75) + 3, touch ? 14 : 7)) {
-        best = n; bestD = d;
-      }
+      let d = Math.hypot(n.x * scale + tx - p.x, n.y * scale + ty - p.y);
+      if (d > Math.max(n.r * Math.max(scale, 0.75) + 3, touch ? 22 : 7)) continue;
+      if (touch && n === picked) d -= 8; // a second tap favours the picked dot
+      if (d < bestD) { best = n; bestD = d; }
     }
     return best;
   }
   function setHover(n) {
+    if (n !== picked) picked = null;
     canvas.style.cursor = n ? 'pointer' : 'grab';
     if (n === hover) return;
     hover = n;
@@ -243,16 +249,18 @@
     pointers.set(ev.pointerId, p);
     canvas.setPointerCapture(ev.pointerId);
     if (pointers.size > 1) { press = null; dragged = null; return; }
-    const node = nodeAt(p, ev.pointerType === 'touch');
+    const touch = ev.pointerType !== 'mouse';
+    const node = nodeAt(p, touch);
     press = { start: p, node, moved: false };
-    setHover(node);
+    // A finger may be starting a page scroll, so select on release, not now.
+    if (!touch) setHover(node);
   });
 
   canvas.addEventListener('pointermove', (ev) => {
     const p = point(ev);
     const last = pointers.get(ev.pointerId);
     if (!last) {
-      setHover(nodeAt(p, false));
+      if (ev.pointerType === 'mouse') setHover(nodeAt(p, false));
       return;
     }
     pointers.set(ev.pointerId, p);
@@ -273,6 +281,7 @@
     canvas.style.cursor = 'grabbing';
     if (press.node) {
       dragged = press.node;
+      setHover(dragged);
       dragged.x = (p.x - tx) / scale;
       dragged.y = (p.y - ty) / scale;
       if (!still.matches) alpha = Math.max(alpha, 0.25);
@@ -284,20 +293,29 @@
   });
 
   function release(ev) {
-    const tapped = ev.type === 'pointerup' && press && !press.moved && press.node;
+    const tap = ev.type === 'pointerup' && press && !press.moved;
+    const tapped = tap && press.node;
+    const touch = ev.pointerType !== 'mouse';
     pointers.delete(ev.pointerId);
     press = null;
     dragged = null;
-    if (ev.pointerType === 'touch') setHover(null);
+    // Touch: the first tap selects, a second tap on the same dot opens it.
+    if (touch && tap && tapped !== picked) {
+      picked = tapped || null;
+      if (picked) alpha = 0; // freeze the layout so the dot stays under the finger
+      setHover(picked);
+      request();
+      return;
+    }
     if (!tapped) return;
     if (ev.metaKey || ev.ctrlKey) window.open(url(tapped), '_blank', 'noopener');
     else location.assign(url(tapped));
   }
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
-  canvas.addEventListener('pointerleave', () => { if (!pointers.size) setHover(null); });
+  canvas.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse' && !pointers.size) setHover(null); });
   canvas.addEventListener('dblclick', (ev) => {
-    if (nodeAt(point(ev), false)) return;
+    if (nodeAt(point(ev), false) || picked) return;
     autoFit = true;
     request();
   });
