@@ -8,6 +8,8 @@ Static hub page. No framework, no build step. Preview: `python3 -m http.server`.
 
 **Flood imagery:** `assets/shots/trisuli-*.webp` are crops of Vantor scenes, CC BY-NC 4.0 (non-commercial use only; keep the credit).
 
+**Social preview and touch icon:** edit `assets/og/*.html`, then run `scripts/render-images.sh`.
+
 **Map goes live:** set `MAP_LIVE = true` in `main.js` (removes the badge, embeds the map).
 
 **Deploy (GitHub Pages):**
